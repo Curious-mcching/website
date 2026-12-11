@@ -11,9 +11,26 @@ export function CareerImpact() {
       </div>
       <div className="career-impact-panel">
         <dl className="career-impact-metrics career-impact-featured">
-          {careerImpact.slice(1, 3).map((metric) => (
+          {careerImpact.slice(1, 3).map((metric) => metric.label === "Acquisition turnaround" ? (
+            <div className="career-impact-turnaround" key={metric.label}>
+              <dt><span className="career-impact-label">{metric.label}</span></dt>
+              <dd>
+                <div className="turnaround-visual">
+                  <span className="turnaround-reference">Plan</span>
+                  <span className="turnaround-start"><strong>−11 <span>pts</span></strong><span>Below plan</span></span>
+                  <svg className="turnaround-arrow" viewBox="0 0 120 160" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
+                    <path className="turnaround-arrow-line" d="M8 137C47 137 65 63 103 19" />
+                    <path className="turnaround-arrow-tip" d="M83 16L113 5L106 38Z" />
+                  </svg>
+                  <span className="turnaround-end"><strong>Above<br />plan</strong></span>
+                </div>
+                <p className="turnaround-time">{metric.value}</p>
+                <p className="turnaround-context">{metric.context}</p>
+              </dd>
+            </div>
+          ) : (
             <div key={metric.label}>
-              <dt><span className="career-impact-value">{metric.value.startsWith("Up to ") ? <><span className="career-impact-qualifier">Up to </span>{metric.value.slice(6)}</> : metric.value.endsWith(" months") ? <>{metric.value.slice(0, -7)}<span className="career-impact-qualifier career-impact-unit"> months</span></> : metric.value}</span><span className="career-impact-label">{metric.label}</span></dt>
+              <dt><span className="career-impact-value">{metric.value.startsWith("Up to ") ? <><span className="career-impact-qualifier">Up to </span>{metric.value.slice(6)}</> : metric.value}</span><span className="career-impact-label">{metric.label}</span></dt>
               <dd>{metric.context}</dd>
             </div>
           ))}

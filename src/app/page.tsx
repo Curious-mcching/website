@@ -64,10 +64,10 @@ export default function Home() {
             </figure>
             <div className="intro-copy">
               <p className="large-copy">The most interesting possibilities often start with a question: <em>Is there another way?</em></p>
-              <p>Across 20+ years in executive marketing and agency leadership, I&apos;ve learned what it takes to challenge industry giants - and what it takes to drive reinvention from within one.</p>
-              <p>I&apos;ve built brands, unlocked growth, transformed marketing capabilities and led teams through complexity. Along the way, I&apos;ve learned that bold thinking creates possibilities, but commercial discipline and human leadership turn them into meaningful results.</p>
-              <p>This is where I share what I&apos;ve learned, explore what comes next and connect with people who believe there may be a better way.</p>
-              <a className="text-link throughline-link" href="#expertise">See where we could make a difference <Arrow /></a>
+              <p>I’m drawn to the part of a challenge that hasn’t quite been named yet: the unmet customer need, the assumption worth questioning, or the early idea that deserves a second look.</p>
+              <p>I bring people into that exploration, then help turn it into clear choices and shared ownership. That means making room for different perspectives, listening closely and knowing when it’s time to decide.</p>
+              <p>I care about both the work and the people behind it. I want teams to understand where we’re going, see the part they can play and feel confident moving forward together.</p>
+              <a className="text-link throughline-link" href="#experience">See how I lead <Arrow /></a>
             </div>
           </div>
           <section id="agency-experience" tabIndex={-1} className="experience-overview" aria-labelledby="agency-experience-title">

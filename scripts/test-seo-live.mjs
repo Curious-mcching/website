@@ -26,6 +26,23 @@ assert.ok(html.includes(`<title>${homeTitle.replace(/&/g, "&amp;")}</title>`));
 assert.ok(html.includes(`name="description" content="${homeDescription}"`));
 assert.ok(html.includes('property="og:title"'));
 assert.ok(html.includes('property="og:description"'));
+assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
+const shareImage = html.match(/<meta\b[^>]*property="og:image"[^>]*content="([^"]+)"/)?.[1];
+const twitterImage = html.match(/<meta\b[^>]*name="twitter:image"[^>]*content="([^"]+)"/)?.[1];
+assert.equal(new URL(shareImage).pathname, "/opengraph-image");
+assert.equal(new URL(twitterImage).pathname, "/opengraph-image");
+if (origin) {
+  assert.equal(new URL(shareImage).origin, origin.origin);
+  assert.equal(new URL(twitterImage).origin, origin.origin);
+}
+const localShareImage = new URL(new URL(shareImage).pathname + new URL(shareImage).search, base);
+const imageResponse = await fetch(localShareImage);
+assert.equal(imageResponse.status, 200, "Share-preview image must render successfully.");
+assert.ok(imageResponse.headers.get("content-type").includes("image/png"));
+const imageBytes = Buffer.from(await imageResponse.arrayBuffer());
+assert.deepEqual([...imageBytes.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
+assert.equal(imageBytes.readUInt32BE(16), 1200);
+assert.equal(imageBytes.readUInt32BE(20), 630);
 if (origin) {
   // Next normalizes root metadata URLs without a trailing slash.
   const canonical = html.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/)?.[1];
@@ -44,10 +61,18 @@ if (origin) {
   for (const entity of graph) assert.equal(entity.url, origin.href, "Homepage schema URLs must use the confirmed public origin.");
   assert.equal(graph.find((item) => item["@type"] === "Person").image, new URL("/images/michelle-ching-2025.jpg", origin).href);
 }
+const profile = graph.find((item) => item["@type"] === "Person");
+assert.ok(profile.jobTitle.includes("Fractional CMO"));
+assert.ok(profile.jobTitle.includes("Keynote Speaker"));
+assert.ok(profile.award.includes("19+"));
+assert.equal(profile.makesOffer.length, 3);
 for (const match of body.matchAll(/<img\b[^>]*>/gi)) {
   assert.ok(/\balt="[^"]*"/.test(match[0]), "Every image needs an alt attribute.");
   assert.ok(/data-nimg="fill"/.test(match[0]) || (/\bwidth="/.test(match[0]) && /\bheight="/.test(match[0])), "Images need dimensions or responsive framework fill.");
+  if (!match[0].includes("layered-possibilities-hero")) assert.ok(/loading="lazy"/.test(match[0]), "Below-the-fold images should be lazy-loaded.");
 }
+assert.ok(/<header\b[^>]*class="hero-copy"/.test(body));
+assert.ok(/<header\b[^>]*class="section-heading leadership-intro"/.test(body));
 
 const { html: robots } = await read("/robots.txt");
 for (const agent of ["*", "GPTBot", "ClaudeBot", "Google-Extended", "PerplexityBot", "OAI-SearchBot"]) assert.ok(robots.includes(`User-agent: ${agent}\nAllow: /`));
@@ -59,7 +84,7 @@ assert.equal(sitemap.includes("/studio"), false);
 if (origin) assert.ok(sitemap.includes(`<loc>${origin.href}</loc>`));
 const { html: llms } = await read("/llms.txt");
 assert.ok(llms.startsWith("# Michelle Ching\n"));
-assert.ok(llms.includes("## Core offerings"));
+for (const heading of ["Professional biography", "Fractional CMO scope", "Executive advisory retainers", "Keynote speaking and leadership conversations"]) assert.ok(llms.includes(`## ${heading}`));
 assert.ok(llms.includes("/#connect"));
 if (origin) assert.ok(llms.includes(new URL("/#connect", origin).href));
 

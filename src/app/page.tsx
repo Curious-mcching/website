@@ -27,7 +27,7 @@ export default function Home() {
       <main id="main" tabIndex={-1} className="editorial-home">
         <PageMotion />
         <section id="top" tabIndex={-1} className="hero" aria-labelledby="hero-title">
-          <div className="hero-copy">
+          <header className="hero-copy">
             <h1 id="hero-title">Curious by nature.<br /><em>A challenger<br />at heart.</em></h1>
             <p className="hero-positioning"><strong>Executive marketing leadership</strong><span>Fractional CMO <span aria-hidden="true">·</span> Advisory</span></p>
             <div className="hero-description">
@@ -37,7 +37,7 @@ export default function Home() {
             <div className="hero-actions">
               <a className="button button-dark" href="#experience">See leadership in action <Arrow /></a>
             </div>
-          </div>
+          </header>
           <div className="hero-art" aria-hidden="true">
             <Image src="/images/layered-possibilities-hero.png" alt="Overlapping translucent shapes in lavender and green on a deep purple background" fill sizes="100vw" preload />
           </div>
@@ -49,7 +49,7 @@ export default function Home() {
           <h2 id="intro-title" className="intro-heading">Bold thinking.<br /><em>Grounded in experience.</em></h2>
           <div className="intro-grid" data-reveal>
             <figure className="curiosity-panel">
-              <Image className="intro-portrait" src="/images/michelle-ching-2025.jpg" alt="Michelle Ching" width={584} height={438} sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1400px) 48vw, 620px" />
+              <Image className="intro-portrait" src="/images/michelle-ching-2025.jpg" alt="Michelle Ching" width={584} height={438} loading="lazy" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1400px) 48vw, 620px" />
               <figcaption className="curiosity-copy">
                 <h3>Curiosity is a <em>strategy.</em></h3>
               </figcaption>
@@ -132,7 +132,7 @@ export default function Home() {
               <ContactEntryLink className="button section-invitation" conversation="advisory">Start with a question <Arrow /></ContactEntryLink>
             </div>
             <div className="collaboration-intro-art" aria-hidden="true">
-              <Image src="/images/collaboration-editorial-dawn.png" alt="Sunrise over mist-covered hills" fill sizes="(max-width: 760px) 100vw, 42vw" />
+              <Image src="/images/collaboration-editorial-dawn.png" alt="Sunrise over mist-covered hills" fill loading="lazy" sizes="(max-width: 760px) 100vw, 42vw" />
             </div>
           </div>
           <div className="collaboration-grid">
@@ -154,10 +154,10 @@ export default function Home() {
               <p className="leadership-positioning-title">Breakthrough creativity. <em>Commercial discipline.</em></p>
               <p>I lead teams and agency partners to turn customer insight into distinctive, award-winning work—with a track record of commercial results.</p>
             </div>
-            <div className="section-heading leadership-intro" data-reveal>
+            <header className="section-heading leadership-intro" data-reveal>
               <div><p className="eyebrow section-label">LEADERSHIP IN ACTION</p><h2 id="work-title">Different challenges. One challenger mindset.</h2><div className="leadership-copy"><p>From challenging industry giants to driving reinvention within established organizations, my career has taken me across both sides of the challenger equation. My perspective has been shaped by both agency and executive leadership—across categories, business models and very different customer needs.</p><p>Different environments. Different complexities. But one consistent belief: meaningful progress begins when we question the conventional, see possibilities others might miss, and bring people together to make them happen.</p><p>Here are four experiences that have shaped how I think, lead and create change.</p></div><a className="button section-invitation" href="#challenger">Explore my thinking <Arrow /></a></div>
-              <div className="leadership-intro-art" aria-hidden="true"><div className="leadership-art-bleed"><Image src="/images/leadership-perspectives.png" alt="Layered lavender and green shapes surrounding a light-filled centre" fill sizes="(max-width: 760px) 100vw, (max-width: 1280px) 50vw, calc((100vw - 1280px) / 2 + 600px)" /></div></div>
-            </div>
+              <div className="leadership-intro-art" aria-hidden="true"><div className="leadership-art-bleed"><Image src="/images/leadership-perspectives.png" alt="Layered lavender and green shapes surrounding a light-filled centre" fill loading="lazy" sizes="(max-width: 760px) 100vw, (max-width: 1280px) 50vw, calc((100vw - 1280px) / 2 + 600px)" /></div></div>
+            </header>
             <div className="leadership-stories">
               <details className="leadership-story" name="leadership-stories">
                 <summary className="leadership-summary">
@@ -276,7 +276,7 @@ export default function Home() {
         <section id="challenger" tabIndex={-1} className="challenger-section" aria-labelledby="challenger-title">
           <div className="wrap">
             <div className="challenger-topline"><p className="eyebrow section-label">THOUGHT LEADERSHIP / AN EVOLVING EXPLORATION</p><span className="project-tag">THREE PILLARS. ROOM TO STRETCH.</span></div>
-            <div className="challenger-intro" data-reveal><h2 id="challenger-title">Questions I’m exploring.<br /><em>Thinking that keeps growing.</em></h2><div className="challenger-context"><p className="large-copy">For the thinkers. The dreamers. The leaders.</p><p>Three connected threads for my points of view, ideas, and perspectives. Grounded in experience, open to new possibilities.</p><p>Some thoughts will become papers. Others will start as a question, an observation, or a conversation. This is a space to stretch my thinking—and invite you into it.</p><a href="#perspectives" className="text-link">Explore the writing space <Arrow /></a></div></div>
+            <header className="challenger-intro" data-reveal><h2 id="challenger-title">Questions I’m exploring.<br /><em>Thinking that keeps growing.</em></h2><div className="challenger-context"><p className="large-copy">For the thinkers. The dreamers. The leaders.</p><p>Three connected threads for my points of view, ideas, and perspectives. Grounded in experience, open to new possibilities.</p><p>Some thoughts will become papers. Others will start as a question, an observation, or a conversation. This is a space to stretch my thinking—and invite you into it.</p><a href="#perspectives" className="text-link">Explore the writing space <Arrow /></a></div></header>
             <div className="thought-pillars">
               {pillars.map((pillar) => (
                 <article className="thought-pillar" key={pillar.id}>
@@ -290,7 +290,7 @@ export default function Home() {
 
         <section id="perspectives" tabIndex={-1} className="perspectives-section" aria-labelledby="perspectives-title">
           <div className="wrap">
-          <div className="section-heading stacked-intro" data-reveal><div><p className="eyebrow section-label">POVS, IDEAS & PERSPECTIVES</p><h2 id="perspectives-title">The thinking <em>in progress.</em></h2><p className="section-intro-copy">Questions, observations and papers across three connected themes.</p></div></div>
+          <header className="section-heading stacked-intro" data-reveal><div><p className="eyebrow section-label">POVS, IDEAS & PERSPECTIVES</p><h2 id="perspectives-title">The thinking <em>in progress.</em></h2><p className="section-intro-copy">Questions, observations and papers across three connected themes.</p></div></header>
           <PublishedLibrary />
           </div>
         </section>

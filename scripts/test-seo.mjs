@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { defaultSiteUrl, discoveryFiles, getSiteUrl, homeDescription, homeJsonLd, homeTitle, pageMetadata, publicSitemap, serializeJsonLd } from "../src/lib/seo.ts";
+import { defaultSiteUrl, discoveryFiles, getSiteUrl, homeDescription, homeJsonLd, homeTitle, pageMetadata, profileRoles, profileTopics, publicSitemap, serializeJsonLd, serviceAreas, socialImageAlt } from "../src/lib/seo.ts";
 
 function withOrigin(value, run) {
   const original = process.env.SITE_URL;
@@ -29,6 +29,12 @@ test("configured metadata supplies matching absolute canonical and Open Graph UR
   assert.notEqual(home.title, studio.title);
   assert.equal(home.alternates.canonical, "https://portfolio.example/");
   assert.equal(home.openGraph.url, home.alternates.canonical);
+  assert.equal(home.openGraph.images[0].url, "https://portfolio.example/opengraph-image");
+  assert.equal(home.openGraph.images[0].alt, socialImageAlt);
+  assert.equal(home.twitter.card, "summary_large_image");
+  assert.equal(home.twitter.title, home.title);
+  assert.equal(home.twitter.description, home.description);
+  assert.equal(home.twitter.images[0].url, home.openGraph.images[0].url);
   assert.equal(studio.alternates.canonical, "https://portfolio.example/studio");
   assert.equal(home.robots.index, true);
   assert.equal(studio.robots.index, false);
@@ -62,9 +68,31 @@ test("homepage JSON-LD links the person, website and page without unsupported ac
   assert.equal(page.isPartOf["@id"], website["@id"]);
   assert.equal(page.mainEntity["@id"], person["@id"]);
   assert.equal(person.image, "https://portfolio.example/images/michelle-ching-2025.jpg");
-  assert.equal(person.award, undefined);
+  assert.equal(person.award, "Marketing work recognized with 19+ industry awards");
   assert.equal(person.review, undefined);
   assert.equal(schema["@graph"].some((item) => item["@type"] === "FAQPage"), false);
+}));
+
+test("profile expertise and coverage use valid Person-to-Service relationships", () => withOrigin(undefined, () => {
+  const person = homeJsonLd("https://www.linkedin.com/in/chingmichelle/")["@graph"][0];
+  assert.deepEqual(person.jobTitle, ["Fractional CMO", "Executive Marketing Advisor", "Keynote Speaker"]);
+  assert.deepEqual(person.jobTitle, profileRoles);
+  assert.deepEqual(person.knowsAbout, profileTopics);
+  assert.deepEqual(person.sameAs, ["https://www.linkedin.com/in/chingmichelle/"]);
+  assert.ok(person.description.includes("20+ years"));
+  assert.ok(person.description.includes("19+ industry awards"));
+  assert.deepEqual(person.alumniOf.map((organization) => organization.name), ["RBC", "HSBC Canada"]);
+  assert.equal(person.worksFor, undefined, "Former employers must not be presented as current employment.");
+  assert.equal(person.areaServed, undefined, "areaServed belongs on the linked services, not Person.");
+  assert.equal(person.makesOffer.length, 3);
+  for (const offer of person.makesOffer) {
+    assert.equal(offer["@type"], "Offer");
+    assert.equal(offer.itemOffered["@type"], "Service");
+    assert.equal(offer.itemOffered.provider["@id"], person["@id"]);
+    assert.deepEqual(offer.itemOffered.areaServed, serviceAreas);
+    assert.equal(offer.itemOffered.url, "https://michelleching.ca/#connect");
+    assert.equal(offer.price, undefined, "Do not invent retainer fees.");
+  }
 }));
 
 test("JSON-LD serialization cannot break out of its script element", () => {
@@ -81,6 +109,9 @@ test("crawler files allow the requested agents and link only to real site sectio
   }
   assert.ok(robots.includes("Sitemap: https://portfolio.example/sitemap.xml"));
   assert.ok(llms.includes("https://portfolio.example/#connect"));
+  for (const heading of ["Professional biography", "Fractional CMO scope", "Executive advisory retainers", "Keynote speaking and leadership conversations", "Selected credentials and learning"]) assert.ok(llms.includes(`## ${heading}`));
+  assert.ok(llms.includes("19+ industry awards"));
+  assert.ok(llms.includes("https://www.linkedin.com/in/chingmichelle/"));
   assert.equal(llms.includes("/studio)"), false);
   const pending = discoveryFiles();
   assert.equal(pending.robots.includes("Sitemap:"), false);

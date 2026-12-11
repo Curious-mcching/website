@@ -23,11 +23,12 @@ changed for this audit. Earlier pending customer-growth edits remain intact.
 | Crawler access | No robots file. | Generated `public/robots.txt` permitting `*`, GPTBot, ClaudeBot, Google-Extended, PerplexityBot and OAI-SearchBot. The Sitemap directive points to `https://michelleching.ca/sitemap.xml`. |
 | Sitemap | No sitemap. | Added the framework `/sitemap.xml` route. Includes the public homepage and published PDFs; excludes studio, JSON endpoints and hash fragments. The live local route now lists the confirmed public homepage. |
 | AI-readable summary | No llms.txt. | Generated `public/llms.txt` with purpose, core offerings and real absolute section links at `michelleching.ca`. |
-| Structured data | No JSON-LD. | Added connected Person, WebSite and WebPage entities for the homepage. Uses the existing confirmed LinkedIn profile and portrait path, without invented awards, results or testimonials. JSON serialization escapes `<`. |
+| Structured data | No JSON-LD. | Added connected Person, WebSite and WebPage entities. Person now carries the requested roles, expertise, past RBC/HSBC Canada experience, user-supplied 19+ award count and confirmed LinkedIn. Service coverage is on linked Service entries, where areaServed applies. No individual award names, invented results or testimonials. JSON serialization escapes `<`. |
+| Social previews | Open Graph image and Twitter card fields were absent. | Added matching Open Graph/Twitter title, description and image metadata, plus a 1200×630 PNG generated from the existing portrait and brand palette. No homepage section or existing image file changed. |
 | Server rendering | Core sections were already server-rendered; writing cards depended on client fetch. | Added a cached server snapshot for the existing writing component. Its client fetch/filter behavior and final appearance remain. A publication invalidates the writing/sitemap cache tag. |
 | Heading hierarchy | One h1 on each existing page; no skipped levels in homepage server HTML. | Preserved the existing tags and their exact appearance. No semantic tag replacement was needed. |
-| Images | Framework Image components already provide dimensions or responsive fill. Several artworks/posters had empty alt text. | Inspected the four local artworks and added concise visual descriptions; film thumbnails use their supplied titles. Existing aria-hidden artwork wrappers and labelled play buttons remain. Duplicate decorative logo icons keep empty alt. No image converted, moved or renamed. |
-| Semantic content | Existing lists cover offerings, capabilities, credentials and lifecycle stages. SVG numbers are decorative and the main labels are HTML text. | Preserved existing semantic lists and readable HTML. No canvas-only primary content found. No comparison/spec table is currently needed in the website UI. |
+| Images | Framework Image components already provide dimensions or responsive fill. Several artworks/posters had empty alt text. | Artwork descriptions and film-purpose alt text are in place. Explicit lazy loading covers below-the-fold images; the hero remains preloaded. Existing aria-hidden artwork wrappers and labelled play buttons remain. Duplicate decorative logo icons keep empty alt. No existing image converted, moved or renamed. |
+| Semantic content | Existing lists cover offerings, capabilities, credentials and lifecycle stages. SVG numbers are decorative and the main labels are HTML text. | Preserved readable HTML, lists, main/footer and one site banner. Converted the hero and selected section introductions to header elements, retaining identical classes and hierarchy. No visible sections or comparison tables added. |
 | FAQ applicability | Leadership disclosures are stories, not factual FAQ question/answer blocks. | No FAQPage markup or fabricated Q&A added. |
 | Mobile/performance | Core copy uses readable sizes and existing touch/focus behavior. Smaller existing labels and control text remain. | Preserved styling and motion. Framework image optimization remains; source PNG/JPEG/SVG files are intentionally retained under the current guardrail. No Lighthouse score claim. |
 
@@ -72,7 +73,7 @@ DNS change, deployment or AI-citation/ranking guarantee is part of this audit.
 ## Verification
 
 - Lint and TypeScript checks passed.
-- All 44 automated unit/regression tests passed, including eight SEO checks and
+- All 45 automated unit/regression tests passed, including nine SEO checks and
   coverage of the confirmed-domain default without deployment configuration.
 - The read-only live audit passed against raw HTTP responses: initial HTML,
   heading sequence, image attributes, parsed JSON-LD, robots.txt, llms.txt,
@@ -88,10 +89,19 @@ DNS change, deployment or AI-citation/ranking guarantee is part of this audit.
   treated as layout regressions; settled leadership heights matched exactly.
 - Production build now passes after replacing the custom Tailwind Turbopack
   loader with the standard PostCSS integration at the same Tailwind version.
-  Turbopack remains enabled. Static generation and TypeScript completed.
+  Turbopack remains enabled. The latest verification also includes the generated
+  share image and patched Next.js 16.4.6, with static generation and TypeScript completed.
   A temporarily served production build passed the raw-HTTP audit, including
   canonical/schema URLs and production studio/upload restrictions. Phone/desktop
   style and section-geometry comparisons matched the earlier baseline. See0253.
+- The later profile/social-metadata work is recorded in0255. Its pre-patch
+  390/1280px baseline comparison found identical visible text, computed styles
+  and section dimensions. After the framework patch, production and development
+  also matched at identical 390/1280px viewports, with screenshots reviewed.
+- Existing critical Next.js production advisories blocked final builds. Applied
+  the compatible16.4.6 patch and matching lint config; production npm audit now
+  reports zero vulnerabilities. This is not a full security assessment; existing
+  development-dependency advisories remain outside this SEO task.
 - No real contact submission, disposable publication, physical-device,
   screen-reader, new axe or external schema-validator test for this task. The
   new publication cache invalidation has type/source verification, not a fresh

@@ -26,7 +26,7 @@ export function PovLibrary({ initialPovs }: { initialPovs: Pov[] | null }) {
   if (povs === null) return <p className="library-loading" role="status">Opening the writing space…</p>;
   if (povs.length === 0) return (
     <div className="writing-empty writing-empty-compact">
-      <div className="writing-art-bleed" aria-hidden="true"><Image className="writing-artwork" src="/images/art-of-possibility.png" alt="Translucent mint and lavender waves sweeping through pale clouds" fill sizes="(max-width: 760px) 100vw, 200px" /></div>
+      <div className="writing-art-bleed" aria-hidden="true"><Image className="writing-artwork" src="/images/art-of-possibility.png" alt="Translucent mint and lavender waves sweeping through pale clouds" fill loading="lazy" sizes="(max-width: 760px) 100vw, 200px" /></div>
       <div><span className="small-label">THE NEXT CHAPTER IS TAKING SHAPE</span><h3>Ideas are taking shape.</h3><p>Nothing published yet. There’s room for the first idea, perspective, or paper.</p><ContactEntryLink className="text-link">Have a question worth exploring? <Arrow /></ContactEntryLink></div>
     </div>
   );

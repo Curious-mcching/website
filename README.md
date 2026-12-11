@@ -175,6 +175,19 @@ prebuild; do not set an empty override.
 coverage. With the local preview running, `npm run test:seo:live` checks actual
 server HTML and discovery endpoints without submitting a form.
 
+Profile metadata now includes Fractional CMO, Executive Marketing Advisor and
+Keynote Speaker roles, expertise, former RBC/HSBC Canada experience and the
+owner-supplied recognition count. Service coverage is attached to the services
+linked from Person, following Schema.org's `areaServed` applicability.
+`llms.txt` describes the biography, fractional scope, advisory retainers and
+speaking themes. Update its source in `discoveryFiles` when those offerings change.
+
+`src/app/opengraph-image.tsx` generates the 1200×630 share card from the existing
+portrait and brand palette. Open Graph and Twitter metadata reference it; it is
+not a new homepage section. The site's existing image files and CSS are unchanged.
+Next.js and its matching lint config are pinned to patched 16.4.6; React and
+Tailwind versions are unchanged.
+
 ## CSS build pipeline
 
 Tailwind runs through `@tailwindcss/postcss` in `postcss.config.mjs`, following

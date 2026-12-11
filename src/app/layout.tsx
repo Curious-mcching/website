@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { getSiteUrl } from "@/lib/seo";
 import "./globals.css";
 import "./editorial.css";
 
@@ -14,6 +15,7 @@ const rubik = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: getSiteUrl(),
   title: "Michelle Ching | Marketing Leadership",
   description:
     "Marketing leadership, fractional CMO and advisory grounded in customer insight, clear strategy and commercial discipline.",

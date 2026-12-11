@@ -102,6 +102,8 @@ test("acknowledged delivery uses the existing recipient, plain text and visitor 
   assert.deepEqual(payload.to, [contactEmail]);
   assert.equal(payload.reply_to, valid.email);
   assert.equal(payload.from, process.env.CONTACT_FROM_EMAIL);
+  assert.equal(payload.subject, "Website conversation: Leadership opportunities");
+  assert.ok(payload.text.includes("Conversation: Leadership opportunities"));
   assert.ok(payload.text.includes("An idea <not HTML>\nA second line."));
   assert.equal(payload.html, undefined);
   assert.equal(payload.cc, undefined); assert.equal(payload.bcc, undefined);

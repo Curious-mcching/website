@@ -59,6 +59,12 @@ The scenario heading now states Michelle's contribution directly, with concise
 action-focused descriptions in all four cards. The secondary offering sits in a
 subtle existing-palette panel; the visible update date is in the shared footer.
 
+The Expertise section now frames capabilities as "The leadership I bring" with
+ownership-led copy and a recruiting CTA. Main capability links lead to evidence
+rather than advisory/speaking enquiries. The smaller advisory panel keeps its
+own contact route; the form's stable executive intent is labelled Leadership
+opportunities for visitors.
+
 The current h1 is a personal brand statement (“Curious by nature…”), rather than
 an explicit service heading. The new page title and description identify
 Michelle and her fractional CMO/marketing leadership offering. Changing the

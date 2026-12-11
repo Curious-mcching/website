@@ -23,6 +23,14 @@ assert.ok(body.includes("Exploring my next full-time senior marketing leadership
 assert.ok(body.includes("Also open to select fractional CMO and advisory engagements."));
 assert.ok(body.includes("Growth doesn’t stop at acquisition."), "Expanded story copy must be in server HTML.");
 assert.ok(body.includes("Let’s explore how we could work together"));
+const leadershipCapabilities = body.slice(body.indexOf('<section id="expertise"'), body.indexOf('<section id="best-fit"'));
+assert.ok(leadershipCapabilities.includes("The leadership"));
+assert.ok(leadershipCapabilities.includes("Discuss a leadership opportunity"));
+assert.ok(leadershipCapabilities.includes('href="/?conversation=executive#connect"'));
+assert.equal(leadershipCapabilities.includes("conversation=advisory"), false, "Primary capabilities must not funnel recruiters into advisory.");
+assert.equal(leadershipCapabilities.includes("conversation=speaking"), false);
+assert.ok(leadershipCapabilities.includes("Team &amp; organizational leadership"));
+assert.equal((leadershipCapabilities.match(/href="#experience"/g) || []).length, 4, "Capability cards should lead to evidence, not enquiry categories.");
 const readableBody = body.replace(/&amp;/g, "&");
 for (const metric of careerImpact) {
   assert.ok(readableBody.includes(metric.value), "Career evidence must be server-rendered.");

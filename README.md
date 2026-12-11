@@ -199,6 +199,12 @@ removed. Public profile content is shared in `src/lib/seo.ts` so
 the visible evidence and AI summary stay consistent. New styles are scoped to
 these additions; existing colors, typography and image assets are retained.
 
+The Expertise anchor now presents "The leadership I bring": customer growth,
+brand and go-to-market, marketing transformation, and team/organizational
+leadership. Its primary recruiting CTA preselects Leadership opportunities in
+the existing form; capability-card links lead to Leadership in Action. The
+smaller advisory panel retains its separate advisory-prefilled contact route.
+
 `profileUpdatedAt` records the real content revision date. Change it when the
 profile meaningfully changes, rather than generating a new date on every build.
 It supplies homepage sitemap `lastModified`, WebPage `dateModified` and the

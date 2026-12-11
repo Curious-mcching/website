@@ -132,8 +132,8 @@ export default function Home() {
         <section id="expertise" tabIndex={-1} className="expertise-section wrap" aria-labelledby="expertise-title">
           <div className="section-heading stacked-intro" data-reveal>
             <div>
-              <p className="eyebrow section-label">WHERE WE COULD MAKE A DIFFERENCE</p><h2 id="expertise-title">Your next challenge.<br /><em>Our starting point.</em></h2><p className="section-intro-copy">Big ambitions. Complex questions. New possibilities.<br />Let’s connect the dots—and find a way forward.</p>
-              <ContactEntryLink className="button section-invitation" conversation="advisory">Start with a question <Arrow /></ContactEntryLink>
+              <p className="eyebrow section-label">STRATEGY. GROWTH. TRANSFORMATION.</p><h2 id="expertise-title">The leadership<br /><em>I bring.</em></h2><p className="section-intro-copy">I connect customer insight, brand and growth strategy with commercial discipline and human leadership—bringing teams together to turn direction into results.</p>
+              <ContactEntryLink className="button section-invitation" conversation="executive">Discuss a leadership opportunity <Arrow /></ContactEntryLink>
             </div>
             <div className="collaboration-intro-art" aria-hidden="true">
               <Image src="/images/collaboration-editorial-dawn.png" alt="Sunrise over mist-covered hills" fill loading="lazy" sizes="(max-width: 760px) 100vw, 42vw" />
@@ -145,8 +145,8 @@ export default function Home() {
                 <div className="collaboration-card-top"><p className="small-label">{offering.title}</p><span className="collaboration-number" aria-hidden="true">{offering.number}</span></div>
                 <h3>{offering.intro}</h3>
                 <p className="collaboration-description">{offering.description}</p>
-                <ul className="collaboration-outcomes" aria-label="Ways we could work together">{offering.outcomes.split(" · ").map((outcome) => <li key={outcome}>{outcome}</li>)}</ul>
-                <ContactEntryLink className="collaboration-link" ariaLabel={`Let’s explore this: ${offering.title.toLowerCase()}`} conversation={offering.number === "04" ? "speaking" : "advisory"}>Let’s explore this <span><Arrow diagonal /></span></ContactEntryLink>
+                <ul className="collaboration-outcomes" aria-label="Leadership capabilities">{offering.outcomes.split(" · ").map((outcome) => <li key={outcome}>{outcome}</li>)}</ul>
+                <a className="collaboration-link" aria-label={`See leadership in action: ${offering.title.toLowerCase()}`} href="#experience">See leadership in action <span><Arrow diagonal /></span></a>
               </article>
             ))}
           </div>

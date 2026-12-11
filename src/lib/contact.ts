@@ -2,7 +2,7 @@ export const contactEmail = "mc.ching@gmail.com";
 export const contactLinkedIn = "https://www.linkedin.com/in/chingmichelle/";
 
 export const conversations = [
-  { value: "executive", label: "Executive opportunities", prompt: "Tell me a little about the role, organization, and what you’re looking to build or change." },
+  { value: "executive", label: "Leadership opportunities", prompt: "Tell me a little about the role, organization, and what you’re looking to build or change." },
   { value: "advisory", label: "Advisory & collaboration", prompt: "What challenge or opportunity are you exploring, and where could you use a fresh perspective?" },
   { value: "speaking", label: "Speaking & conversations", prompt: "Tell me about the audience, topic, format, and timing you have in mind." },
   { value: "other", label: "Something else", prompt: "What would you like to explore?" },

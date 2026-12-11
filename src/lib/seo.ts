@@ -182,16 +182,16 @@ This is a single-page professional website with the following section anchors.
 
 - [Home](${link("/")}): introduction and positioning.
 - [Experience and perspective](${link("/#agency-experience")}): industry breadth, disciplines and local/global perspective.
-- [Ways to work together](${link("/#expertise")}): growth, brand, go-to-market and transformation.
+- [The leadership I bring](${link("/#expertise")}): growth and customer strategy, brand and go-to-market, marketing transformation, and team and organizational leadership.
 - [Best-fit scenarios](${link("/#best-fit")}): business challenges where senior marketing leadership can help.
 - [Fractional and advisory support](${link("/#leadership-models")}): select engagements alongside Michelle's primary focus on full-time senior marketing leadership.
 - [Leadership in action](${link("/#experience")}): campaign strategy, customer growth and human leadership.
 - [Thinking and perspectives](${link("/#challenger")}): Challenger Mindset, Human × Machine and Leading Through Reinvention.
 - [Writing library](${link("/#perspectives")}): published perspectives and papers when available.
-- [Let's connect](${link("/#connect")}): fractional CMO, executive advisory, speaking and other enquiries.
+- [Let's connect](${link("/#connect")}): full-time leadership opportunities, select fractional CMO and advisory engagements, speaking and other enquiries.
 - [LinkedIn](https://www.linkedin.com/in/chingmichelle/): professional profile and credentials.
 
-The contact form supports executive opportunities, advisory and collaboration, speaking and conversations, and other enquiries. The local publishing studio and service APIs are not public content pages.
+The contact form supports leadership opportunities, advisory and collaboration, speaking and conversations, and other enquiries. The local publishing studio and service APIs are not public content pages.
 
 Profile content last updated: ${profileUpdatedAt}.
 `;

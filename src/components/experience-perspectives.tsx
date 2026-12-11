@@ -1,3 +1,38 @@
+export function MarketingGrowthLoop() {
+  const thread = "M560 220C430 60 280 60 170 130C20 225 160 400 300 325C410 265 465 280 560 220C655 160 710 175 820 115C960 40 1100 215 950 310C840 380 690 380 560 220Z";
+
+  return (
+    <figure className="growth-loop" aria-label="Connected customer-growth capabilities, with multiple entry points and a return path for reactivation and winback.">
+      <svg className="growth-loop-thread" viewBox="0 0 1120 440" fill="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="growth-loop-color" x1="100" y1="220" x2="1020" y2="220" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#246b65" /><stop offset=".45" stopColor="#80afa5" /><stop offset="1" stopColor="#6659ac" />
+          </linearGradient>
+        </defs>
+        <path d={thread} stroke="url(#growth-loop-color)" strokeWidth="40" opacity=".09" />
+        <path d={thread} stroke="url(#growth-loop-color)" strokeWidth="3" />
+      </svg>
+      <p className="growth-loop-centre">Customer insight<br /><span>+ measurement</span></p>
+      <div className="growth-loop-half growth-loop-demand">
+        <p className="growth-loop-caption">Create demand</p>
+        <ul aria-label="Create demand">
+          <li className="growth-loop-brand">Brand</li>
+          <li className="growth-loop-discovery">Discoverability</li>
+          <li className="growth-loop-acquisition">Acquisition</li>
+        </ul>
+      </div>
+      <div className="growth-loop-half growth-loop-value">
+        <p className="growth-loop-caption">Grow customer value</p>
+        <ul aria-label="Grow customer value">
+          <li className="growth-loop-retention">Retention</li>
+          <li className="growth-loop-loyalty">Loyalty</li>
+          <li className="growth-loop-winback">Reactivation &amp; winback</li>
+        </ul>
+      </div>
+    </figure>
+  );
+}
+
 export function PerspectiveArtwork() {
   return (
     <figure className="perspective-artwork" aria-label="Three overlapping lenses: industry breadth across B2C and B2B, marketing depth across the full funnel and emerging media, and global and local experience. Together they create a broader point of view.">

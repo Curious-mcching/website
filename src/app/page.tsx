@@ -8,7 +8,8 @@ import { ChallengerFilms } from "@/components/challenger-films";
 import { challengerFilms, enterpriseFilms } from "@/lib/challenger-films";
 import { HomeHeader } from "@/components/home-header";
 import { LogoCarousel } from "@/components/logo-carousel";
-import { ExperienceLensArt, PerspectiveArtwork } from "@/components/experience-perspectives";
+import { LeadershipLearning } from "@/components/leadership-learning";
+import { ExperienceLensArt, MarketingGrowthLoop, PerspectiveArtwork } from "@/components/experience-perspectives";
 import { PovLibrary } from "@/components/pov-library";
 import { PageMotion } from "@/components/page-motion";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
@@ -24,12 +25,13 @@ export default function Home() {
         <section id="top" tabIndex={-1} className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
             <h1 id="hero-title">Curious by nature.<br /><em>A challenger<br />at heart.</em></h1>
+            <p className="hero-positioning"><strong>Executive marketing leadership</strong><span>Fractional CMO <span aria-hidden="true">·</span> Advisory</span></p>
             <div className="hero-description">
-              <p>I’m Michelle Ching. I help organizations build stronger brands, modernize marketing and lead teams through change—connecting customer insight, creative ambition and <span className="hero-phrase">commercial discipline</span> to create meaningful growth.</p>
-              <p>For me, that means the curiosity to question what’s accepted, <span className="hero-phrase">the courage</span> to imagine something better, and the conviction <span className="hero-phrase">to bring people along.</span></p>
+              <p>I help organizations figure out what’s holding back growth, decide where to focus, and work alongside their teams to make it happen—bringing clear strategy and hands-on marketing leadership.</p>
+              <p>I’m a challenger at heart. I ask the hard questions, especially when the playbook that got you here has stopped working. Then I help connect the people, priorities and actions needed to move forward.</p>
             </div>
             <div className="hero-actions">
-              <a className="button button-dark" href="#challenger">Explore my thinking <Arrow /></a>
+              <a className="button button-dark" href="#experience">See leadership in action <Arrow /></a>
             </div>
           </div>
           <div className="hero-art" aria-hidden="true">
@@ -86,16 +88,19 @@ export default function Home() {
                 <h4 id="experience-industries-title" className="experience-lens-title">Across Industries</h4>
                 <p className="experience-perspective-copy">Working across industries has taught me to challenge category habits and start with what customers value. I draw on different business models, competitive pressures and customer needs to find a clear position, identify growth opportunities and bring a fresh perspective to familiar challenges.</p>
                 <ul className="experience-ribbon" aria-label="Industries I have worked across">
-                  {["Financial Services", "Automotive", "Technology", "Lottery & Gaming", "Consumer Packaged Goods", "Non-Profit", "Telecommunications", "Postal & Logistics"].map((industry) => <li key={industry}>{industry}</li>)}
+                  {["Financial Services", "Automotive", "Technology", "Lottery & Gaming", "Consumer Packaged Goods", "Non-Profit", "Telecommunications", "Logistics"].map((industry) => <li key={industry}>{industry}</li>)}
                 </ul>
               </section>
               <section aria-labelledby="experience-disciplines-title">
                 <ExperienceLensArt kind="disciplines" />
-                <h4 id="experience-disciplines-title" className="experience-lens-title">Building Brands.<br />Modernizing Marketing.</h4>
-                <p className="experience-perspective-copy">I connect brand strategy, customer insight and go-to-market execution across the customer lifecycle. My agency and enterprise experience shapes how I modernize marketing—bringing creator partnerships and AI discoverability into the mix, while aligning teams and investment around customer value and commercial priorities.</p>
-                <ul className="experience-ribbon capability-index" aria-label="Marketing leadership capabilities">
-                  {["Brand & Positioning", "Integrated Go-to-Market Strategy", "Customer Lifecycle", "Emerging Media & Discovery"].map((discipline) => <li key={discipline}>{discipline}</li>)}
-                </ul>
+                <h4 id="experience-disciplines-title" className="experience-lens-title">Full-funnel marketing leadership</h4>
+                <p className="experience-perspective-copy">I connect brand building, customer acquisition and retention into one integrated approach—helping organizations decide where to focus and bringing teams and channels together around that direction.</p>
+                  <ul className="experience-ribbon marketing-capabilities" aria-label="Marketing leadership capabilities">
+                    <li>Research &amp; insights</li>
+                    <li>Integrated go-to-market</li>
+                    <li>CRM &amp; lifecycle</li>
+                    <li>Measurement &amp; experimentation</li>
+                  </ul>
               </section>
               <section aria-labelledby="experience-markets-title">
                 <ExperienceLensArt kind="global" />
@@ -106,6 +111,13 @@ export default function Home() {
                 </ul>
               </section>
             </div>
+            <section id="marketing-loop" tabIndex={-1} className="marketing-loop-section" aria-labelledby="marketing-loop-title">
+              <div className="marketing-loop-heading">
+                <h4 id="marketing-loop-title">Be found by AI.<br /><em>Be chosen by people.</em></h4>
+                <p>I connect discoverability across search, social and AI with customer insight, breakthrough creativity and innovation—helping brands get found, earn preference and grow. I bring a track record of award-winning work and commercial results.</p>
+              </div>
+              <MarketingGrowthLoop />
+            </section>
           </section>
         </section>
 
@@ -134,6 +146,10 @@ export default function Home() {
 
         <section id="experience" tabIndex={-1} className="work-section" aria-labelledby="work-title">
           <div className="wrap">
+            <div className="leadership-positioning">
+              <p className="leadership-positioning-title">Breakthrough creativity. <em>Commercial discipline.</em></p>
+              <p>I lead teams and agency partners to turn customer insight into distinctive, award-winning work—with a track record of commercial results.</p>
+            </div>
             <div className="section-heading leadership-intro" data-reveal>
               <div><p className="eyebrow section-label">LEADERSHIP IN ACTION</p><h2 id="work-title">Different challenges. One challenger mindset.</h2><div className="leadership-copy"><p>From challenging industry giants to driving reinvention within established organizations, my career has taken me across both sides of the challenger equation. My perspective has been shaped by both agency and executive leadership—across categories, business models and very different customer needs.</p><p>Different environments. Different complexities. But one consistent belief: meaningful progress begins when we question the conventional, see possibilities others might miss, and bring people together to make them happen.</p><p>Here are four experiences that have shaped how I think, lead and create change.</p></div><a className="button section-invitation" href="#challenger">Explore my thinking <Arrow /></a></div>
               <div className="leadership-intro-art" aria-hidden="true"><div className="leadership-art-bleed"><Image src="/images/leadership-perspectives.png" alt="" fill sizes="(max-width: 760px) 100vw, (max-width: 1280px) 50vw, calc((100vw - 1280px) / 2 + 600px)" /></div></div>
@@ -153,10 +169,10 @@ export default function Home() {
                   <div className="leadership-story-copy">
                     <p><strong>When you can&apos;t outspend the competition, you have to find ways to outthink it.</strong></p>
                     <dl className="leadership-contribution" aria-label="Challenger strategy contribution">
-                      <div><dt>My role</dt><dd>Helped lead marketing for HSBC Canada and led the selected creative work featured below.</dd></div>
+                      <div><dt>My role</dt><dd>Led integrated marketing strategy for the featured HSBC Canada campaigns, working with agency partners to bring it to life.</dd></div>
                       <div><dt>Strategic focus</dt><dd>Find meaningful reasons for customers to choose a challenger brand in a market dominated by larger players.</dd></div>
                     </dl>
-                    <ChallengerFilms id="challenger-films" eyebrow="SELECTED CREATIVE WORK" title="Creativity that punches above its weight." intro="A selection of films I led, bringing challenger thinking to life through bold creative work." films={challengerFilms} />
+                    <ChallengerFilms id="challenger-films" eyebrow="STRATEGY IN ACTION" title="Challenger strategy. Brought to life." intro="I connect the business challenge, customer insight and a clear reason to choose the brand—then work with agency partners to bring the strategy to market in unexpected ways." films={challengerFilms} />
                     <p>The challenge wasn&apos;t simply to do more with less. It was to find a different way to win.</p>
                     <p>That meant questioning category conventions, getting closer to what customers truly valued, and building differentiated brand and growth strategies that made every investment work harder.</p>
                     <p>Rather than following the category playbook, we focused on creating meaningful reasons for customers to choose us—bringing together customer insight, bold creativity and commercial discipline.</p>
@@ -181,7 +197,7 @@ export default function Home() {
                       <div><dt>My role</dt><dd>Led growth and marketing initiatives within RBC, connecting customer insight, creative ambition and commercial priorities.</dd></div>
                       <div><dt>Work in practice</dt><dd>The Crochet campaign brought RBC&apos;s Apple partnership into a story about everyday money decisions and creative possibility.</dd></div>
                     </dl>
-                    <ChallengerFilms id="enterprise-films" eyebrow="CREATIVITY & PARTNERSHIP" title="A different perspective on everyday banking." intro="RBC’s Crochet campaign brings together everyday money decisions, creative possibility and the Apple partnership." films={enterpriseFilms} />
+                    <ChallengerFilms id="enterprise-films" eyebrow="STRATEGY IN ACTION" title="Enterprise strategy. Brought to life." intro="How I connected a commercial opportunity, customer insight and RBC’s Apple partnership to shape a more meaningful reason to choose the brand." films={enterpriseFilms} />
                     <p>In a large, established organization, the challenge isn&apos;t a lack of resources or ambition. It&apos;s navigating complexity, established ways of working and the competing priorities that come with scale.</p>
                     <p>One expression of that mindset was RBC&apos;s &ldquo;Crochet&rdquo; campaign, developed with Battery and connected to RBC&apos;s partnership with Apple. I helped bring together customer insight, creative ambition and a commercial opportunity to tell a different kind of banking story.</p>
                     <p>The starting point was a human insight: money decisions happen in everyday life, including the hobbies and passions people want to make room for. We looked beyond major financial milestones to explore how budgeting could enable creativity and personal expression.</p>
@@ -222,23 +238,22 @@ export default function Home() {
                   <span className="leadership-number" aria-hidden="true">04</span>
                   <span className="leadership-story-heading">
                     <span className="small-label">HUMAN LEADERSHIP</span>
-                    <span className="leadership-story-title">Building teams that can move mountains.</span>
+                    <span className="leadership-story-title">Building teams ready for what’s next.</span>
                   </span>
                   <span className="leadership-toggle" aria-hidden="true"><span className="leadership-toggle-label">Explore story</span><span className="leadership-toggle-icon" /></span>
                   </h3>
                 </summary>
                   <div className="leadership-story-copy">
                     <p><strong>Ambitious strategies don&apos;t transform organizations. People do.</strong></p>
+                    <p>Change succeeds when people can see a way forward and have a role in shaping it. My leadership approach is informed by design thinking, change management, agile coaching, strategy and innovation, and strategic foresight. I bring these perspectives together to help teams question familiar approaches, build shared ownership and develop the confidence to move forward.</p>
                     <dl className="leadership-contribution" aria-label="Human leadership contribution">
                       <div><dt>My role</dt><dd>Agile change champion in one of three markets leading a global shift to agile ways of working.</dd></div>
                       <div><dt>What I changed</dt><dd>Adapted agile practices for marketing, visualized work in monday.com and established shared ownership with product owners and Scrum Masters.</dd></div>
                       <div><dt>The outcome</dt><dd>Greater transparency and stronger visibility of the team&apos;s work.</dd></div>
                     </dl>
                     <p>I&apos;ve built and led teams through growth, organizational change, leadership transitions and the uncertainty of a major acquisition.</p>
-                    <p>One example was helping a marketing team move from traditional ways of working to agile. Drawing on my agile coaching and design thinking training, I designed how those practices could work for marketing.</p>
-                    <p>I created a monday.com board to make work visible and established shared ownership with product owners and Scrum Masters. The change brought more transparency and stronger visibility to the team&apos;s work—making the way we worked together part of the transformation.</p>
-                    <p>These experiences taught me that high performance and human leadership aren&apos;t competing priorities. In fact, I believe one makes the other possible.</p>
-                    <p>And through it all, remembering that leadership isn&apos;t about having every answer. It&apos;s about creating the conditions for people to discover better ones together.</p>
+                    <p>Leading through these experiences has reinforced my belief that high performance and human leadership support one another. Leadership means creating the conditions for people to discover better answers together.</p>
+                    <LeadershipLearning />
                     <p><strong>What it taught me:</strong> The true measure of leadership isn&apos;t just what a team accomplishes while you&apos;re leading it. It&apos;s the confidence, capability and courage people carry forward.</p>
                     <p><em>Organizational leadership · Culture &amp; transformation · Talent development · Leading through change</em></p>
                   </div>
@@ -265,7 +280,7 @@ export default function Home() {
 
         <section id="perspectives" tabIndex={-1} className="perspectives-section" aria-labelledby="perspectives-title">
           <div className="wrap">
-          <div className="section-heading stacked-intro" data-reveal><div><p className="eyebrow section-label">POVS, IDEAS & PERSPECTIVES</p><h2 id="perspectives-title">The thinking <em>in progress.</em></h2><p className="section-intro-copy">From a first observation to a considered paper.<br />A growing collection across three pillars.</p></div></div>
+          <div className="section-heading stacked-intro" data-reveal><div><p className="eyebrow section-label">POVS, IDEAS & PERSPECTIVES</p><h2 id="perspectives-title">The thinking <em>in progress.</em></h2><p className="section-intro-copy">Questions, observations and papers across three connected themes.</p></div></div>
           <PovLibrary />
           </div>
         </section>

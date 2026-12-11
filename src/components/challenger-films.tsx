@@ -10,7 +10,7 @@ type ChallengerFilmsProps = {
   eyebrow: string;
   title: string;
   intro: string;
-  films: readonly { id: string; title: string; context: string }[];
+  films: readonly { id: string; title: string; context: string; strategy?: string }[];
 };
 
 export function ChallengerFilms({ id, eyebrow, title, intro, films }: ChallengerFilmsProps) {
@@ -56,6 +56,7 @@ export function ChallengerFilms({ id, eyebrow, title, intro, films }: Challenger
             <figcaption>
               <p className="campaign-eyebrow">{film.context}</p>
               <h5>{film.title}</h5>
+              {film.strategy && <p className="campaign-strategy"><strong>Strategic move</strong><br />{film.strategy}</p>}
               <a href={`https://www.youtube.com/watch?v=${film.id}`} target="_blank" rel="noopener noreferrer" className="text-link" aria-label={`Watch on YouTube: ${film.title} (opens in a new tab)`}>Watch on YouTube <Arrow diagonal /></a>
             </figcaption>
           </figure>

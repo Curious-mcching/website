@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useId, useState } from "react";
 
 const logos = [
   { name: "RBC", file: "rbc.svg", width: 35, height: 46, size: "44px", className: "logo-rbc" },
@@ -9,10 +12,12 @@ const logos = [
 ];
 
 export function LogoCarousel() {
+  const [paused, setPaused] = useState(false);
+  const trackId = useId();
   return (
-    <div className="logo-carousel" role="group" aria-label="Leadership and agency experience">
+    <div className="logo-carousel" role="group" aria-label="Leadership and agency experience" data-paused={paused ? "" : undefined}>
       <div className="logo-window">
-        <div className="logo-track">
+        <div className="logo-track" id={trackId}>
           {[0, 1].map((copy) => (
             <div className="logo-set" key={copy} aria-hidden={copy === 1 ? true : undefined}>
               {logos.map((logo) => (
@@ -22,6 +27,7 @@ export function LogoCarousel() {
           ))}
         </div>
       </div>
+      <button type="button" className="logo-animation-control" aria-controls={trackId} onClick={() => setPaused(!paused)}><span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>{paused ? "Play logos" : "Pause logos"}</button>
     </div>
   );
 }

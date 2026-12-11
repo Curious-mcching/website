@@ -10,8 +10,8 @@ export const offerings = [
     number: "02",
     title: "Brand & go-to-market",
     intro: "Build a brand people choose.",
-    description: "Bring customer insight, a differentiated value proposition, and courageous creative thinking together. Shape a clear brand story and a connected approach to bringing it to market.",
-    outcomes: "Positioning · Value proposition · Integrated go-to-market",
+    description: "Bring customer insight, a differentiated value proposition and breakthrough creative leadership together. Align teams and agency partners around a distinctive brand story and an integrated go-to-market approach, with a clear focus on commercial results.",
+    outcomes: "Positioning · Value proposition · Creative leadership · Integrated go-to-market",
   },
   {
     number: "03",

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import env from "@next/env";
-import { getSiteUrl, homeDescription, homeTitle } from "../src/lib/seo.ts";
+import { bestFitScenarios, careerImpact, getSiteUrl, homeDescription, homeTitle, leadershipComparison, profileUpdatedAt } from "../src/lib/seo.ts";
 
 env.loadEnvConfig(process.cwd(), true);
 const base = new URL(process.env.TEST_BASE_URL || "http://127.0.0.1:3000");
@@ -21,6 +21,21 @@ assert.ok(levels.every((level, index) => index === 0 || level <= levels[index - 
 assert.ok(body.includes("I help organizations figure out"), "Core introduction must be in server HTML.");
 assert.ok(body.includes("Growth doesn’t stop at acquisition."), "Expanded story copy must be in server HTML.");
 assert.ok(body.includes("Let’s explore how we could work together"));
+const readableBody = body.replace(/&amp;/g, "&");
+for (const metric of careerImpact) {
+  assert.ok(readableBody.includes(metric.value), "Career evidence must be server-rendered.");
+  assert.ok(readableBody.includes(metric.label));
+}
+for (const scenario of bestFitScenarios) {
+  assert.ok(readableBody.includes(scenario.title), "Best-fit headings must be server-rendered.");
+  assert.ok(readableBody.includes(scenario.description));
+}
+const comparison = body.match(/<table\b[^>]*>[\s\S]*?<\/table>/)?.[0];
+assert.ok(comparison, "The leadership comparison must be a native table in server HTML.");
+assert.equal((comparison.match(/<th scope="col"/g) || []).length, 4);
+assert.equal((comparison.match(/<th scope="row"/g) || []).length, 4);
+for (const row of leadershipComparison) for (const value of Object.values(row)) assert.ok(comparison.includes(value));
+assert.ok(body.includes(`<time dateTime="${profileUpdatedAt}">December 2026</time>`) || body.includes(`<time datetime="${profileUpdatedAt}">December 2026</time>`));
 assert.ok(body.includes("Ideas are taking shape.") || body.includes('class="pov-card"'), "Writing library must be server-rendered, not only fetched after hydration.");
 assert.ok(html.includes(`<title>${homeTitle.replace(/&/g, "&amp;")}</title>`));
 assert.ok(html.includes(`name="description" content="${homeDescription}"`));
@@ -66,6 +81,9 @@ assert.ok(profile.jobTitle.includes("Fractional CMO"));
 assert.ok(profile.jobTitle.includes("Keynote Speaker"));
 assert.ok(profile.award.includes("19+"));
 assert.equal(profile.makesOffer.length, 3);
+const webPage = graph.find((item) => item["@type"] === "WebPage");
+assert.equal(webPage.dateModified, profileUpdatedAt);
+assert.equal(profile.subjectOf["@id"], webPage["@id"]);
 for (const match of body.matchAll(/<img\b[^>]*>/gi)) {
   assert.ok(/\balt="[^"]*"/.test(match[0]), "Every image needs an alt attribute.");
   assert.ok(/data-nimg="fill"/.test(match[0]) || (/\bwidth="/.test(match[0]) && /\bheight="/.test(match[0])), "Images need dimensions or responsive framework fill.");
@@ -81,12 +99,23 @@ const { html: sitemap, type: sitemapType } = await read("/sitemap.xml");
 assert.ok(sitemapType.includes("xml"));
 assert.ok(sitemap.includes("http://www.sitemaps.org/schemas/sitemap/0.9"));
 assert.equal(sitemap.includes("/studio"), false);
+assert.ok(sitemap.includes(`<lastmod>${profileUpdatedAt}</lastmod>`));
 if (origin) assert.ok(sitemap.includes(`<loc>${origin.href}</loc>`));
 const { html: llms } = await read("/llms.txt");
 assert.ok(llms.startsWith("# Michelle Ching\n"));
 for (const heading of ["Professional biography", "Fractional CMO scope", "Executive advisory retainers", "Keynote speaking and leadership conversations"]) assert.ok(llms.includes(`## ${heading}`));
 assert.ok(llms.includes("/#connect"));
 if (origin) assert.ok(llms.includes(new URL("/#connect", origin).href));
+
+for (const agent of ["OAI-SearchBot", "PerplexityBot", "GPTBot", "Google-Extended"]) {
+  const response = await fetch(base, { headers: { "User-Agent": agent } });
+  assert.equal(response.status, 200, `${agent} must receive the homepage.`);
+  const crawlerHtml = await response.text();
+  assert.ok(crawlerHtml.includes("I help organizations figure out"));
+  assert.ok(crawlerHtml.includes("New-client acquisition growth"));
+  assert.ok(crawlerHtml.includes('<table class="leadership-comparison">'));
+  assert.ok(crawlerHtml.includes('type="application/ld+json"'));
+}
 
 if (process.argv.includes("--production")) {
   assert.equal((await fetch(new URL("/studio", base))).status, 404, "The publishing studio must stay unavailable in production.");
@@ -96,5 +125,5 @@ if (process.argv.includes("--production")) {
   assert.ok(studio.includes('name="robots" content="noindex, follow"'));
   assert.equal((studio.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").match(/<h1\b/gi) || []).length, 1);
 }
-console.log("PASS: raw server HTML, heading hierarchy, alt/dimensions, JSON-LD, crawler files and local studio metadata.");
+console.log("PASS: raw server HTML, leadership evidence/table, crawler user agents, freshness, headings, images, JSON-LD and discovery files.");
 if (!origin) console.log("DOMAIN PENDING: canonical URLs, og:url, the absolute robots Sitemap directive and nonempty sitemap require SITE_URL.");

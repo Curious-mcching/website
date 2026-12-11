@@ -159,11 +159,14 @@ See [the audit](docs/seo-ai-discoverability-audit.md) for implementation and
 remaining checks. The public site is one homepage; section anchors are not
 separate sitemap pages. `/studio` remains local-only and noindex.
 
-The owner-confirmed public origin is `https://michelleching.ca`, configured as
+The owner-confirmed public origin is `https://www.michelleching.ca`, configured as
 the shared default in `src/lib/seo.ts`. It works locally and after deployment
 without an additional environment setting. `SITE_URL` can explicitly override
 the public origin if it changes; use protocol and domain without a path, query
-or fragment. Existing email-service credentials remain separate.
+or fragment. Older HTTP or non-www settings for Michelle's domain normalize to
+the HTTPS www origin to match the live site's permanent redirects. Other public
+domain overrides and the explicit blank-value safeguard remain supported.
+Existing email-service credentials remain separate.
 
 `npm run seo:generate` writes `public/robots.txt` and `public/llms.txt`; it runs
 before dev/build too. Canonical/Open Graph/schema URLs, the robots Sitemap
@@ -187,6 +190,19 @@ portrait and brand palette. Open Graph and Twitter metadata reference it; it is
 not a new homepage section. The site's existing image files and CSS are unchanged.
 Next.js and its matching lint config are pinned to patched 16.4.6; React and
 Tailwind versions are unchanged.
+
+The homepage now server-renders a career-impact strip, four best-fit business
+scenarios and a semantic comparison table for fractional, advisory and full-time
+marketing leadership. Their published content is shared in `src/lib/seo.ts` so
+the visible evidence and AI summary stay consistent. New styles are scoped to
+these additions; existing colors, typography and image assets are retained.
+
+`profileUpdatedAt` records the real content revision date. Change it when the
+profile meaningfully changes, rather than generating a new date on every build.
+It supplies homepage sitemap `lastModified`, WebPage `dateModified` and the
+visible month/year. Person links to that WebPage through `subjectOf` because
+`dateModified` does not apply directly to Person. Published PDF dates retain
+their own publication timestamps.
 
 ## CSS build pipeline
 

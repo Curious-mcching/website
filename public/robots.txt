@@ -16,4 +16,4 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
-Sitemap: https://michelleching.ca/sitemap.xml
+Sitemap: https://www.michelleching.ca/sitemap.xml

@@ -9,6 +9,7 @@ import { challengerFilms, enterpriseFilms } from "@/lib/challenger-films";
 import { HomeHeader } from "@/components/home-header";
 import { LogoCarousel } from "@/components/logo-carousel";
 import { LeadershipLearning } from "@/components/leadership-learning";
+import { CareerImpact, LeadershipOptions } from "@/components/leadership-options";
 import { ExperienceLensArt, MarketingGrowthLoop, PerspectiveArtwork } from "@/components/experience-perspectives";
 import { PublishedLibrary } from "@/components/published-library";
 import { PageMotion } from "@/components/page-motion";
@@ -43,6 +44,8 @@ export default function Home() {
           </div>
           <div className="hero-bottom wrap"><span>Michelle Ching <span className="hero-signoff-dot" aria-hidden="true">·</span> Always curious</span><a href="#throughline">Discover the throughline <Arrow /></a></div>
         </section>
+
+        <CareerImpact />
 
         <section id="throughline" tabIndex={-1} className="intro-section wrap" aria-labelledby="intro-title">
           <p className="eyebrow section-label">THE THROUGHLINE</p>
@@ -146,6 +149,7 @@ export default function Home() {
               </article>
             ))}
           </div>
+          <LeadershipOptions />
         </section>
 
         <section id="experience" tabIndex={-1} className="work-section" aria-labelledby="work-title">

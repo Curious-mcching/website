@@ -2,6 +2,8 @@
 
 Date: December 10, 2026
 
+Follow-up implementation verified: December 11, 2026.
+
 ## Scope and visual guardrails
 
 Audited the existing Next.js site against the exact rules now saved in root
@@ -10,19 +12,21 @@ AGENTS.md. The public HTML site currently has one page, `/`, with section anchor
 in production. Contact and publishing APIs are services, not HTML landing pages.
 Published PDFs are public documents when present.
 
-No CSS, layout, visible page copy, heading tags or image formats/paths were
-changed for this audit. Earlier pending customer-growth edits remain intact.
+The initial audit preserved CSS, layout, visible page copy, heading tags and
+image formats/paths. The December 11 follow-up adds the explicitly requested
+evidence, comparison and scenario sections with styles scoped to those additions.
+Existing design rules and image formats/paths remain unchanged.
 
 ## Findings and implementation
 
 | Area | Finding | Action / current status |
 | --- | --- | --- |
 | Root instructions | Existing filename was lowercase and contained different project rules. | Saved the supplied rules as `AGENTS.md`, reread it and registered the uppercase filename in Git. No extra rules were appended. |
-| Search metadata | Homepage description was too long; canonical and Open Graph fields were absent. | Added a homepage title under 60 characters and description under 155 characters, shared URL validation and route-specific metadata using the confirmed `https://michelleching.ca` origin. |
+| Search metadata | Homepage description was too long; canonical and Open Graph fields were absent. | Added a homepage title under 60 characters and description under 155 characters, shared URL validation and route-specific metadata using the confirmed `https://www.michelleching.ca` origin. |
 | Local studio | Inherited homepage metadata. | Added a unique title/description, `noindex, follow` and WebPage JSON-LD. Existing production 404 remains. |
-| Crawler access | No robots file. | Generated `public/robots.txt` permitting `*`, GPTBot, ClaudeBot, Google-Extended, PerplexityBot and OAI-SearchBot. The Sitemap directive points to `https://michelleching.ca/sitemap.xml`. |
+| Crawler access | No robots file. | Generated `public/robots.txt` permitting `*`, GPTBot, ClaudeBot, Google-Extended, PerplexityBot and OAI-SearchBot. The Sitemap directive points to `https://www.michelleching.ca/sitemap.xml`. |
 | Sitemap | No sitemap. | Added the framework `/sitemap.xml` route. Includes the public homepage and published PDFs; excludes studio, JSON endpoints and hash fragments. The live local route now lists the confirmed public homepage. |
-| AI-readable summary | No llms.txt. | Generated `public/llms.txt` with purpose, core offerings and real absolute section links at `michelleching.ca`. |
+| AI-readable summary | No llms.txt. | Generated `public/llms.txt` with purpose, core offerings and real absolute section links at `www.michelleching.ca`. |
 | Structured data | No JSON-LD. | Added connected Person, WebSite and WebPage entities. Person now carries the requested roles, expertise, past RBC/HSBC Canada experience, user-supplied 19+ award count and confirmed LinkedIn. Service coverage is on linked Service entries, where areaServed applies. No individual award names, invented results or testimonials. JSON serialization escapes `<`. |
 | Social previews | Open Graph image and Twitter card fields were absent. | Added matching Open Graph/Twitter title, description and image metadata, plus a 1200×630 PNG generated from the existing portrait and brand palette. No homepage section or existing image file changed. |
 | Server rendering | Core sections were already server-rendered; writing cards depended on client fetch. | Added a cached server snapshot for the existing writing component. Its client fetch/filter behavior and final appearance remain. A publication invalidates the writing/sitemap cache tag. |
@@ -33,6 +37,16 @@ changed for this audit. Earlier pending customer-growth edits remain intact.
 | Mobile/performance | Core copy uses readable sizes and existing touch/focus behavior. Smaller existing labels and control text remain. | Preserved styling and motion. Framework image optimization remains; source PNG/JPEG/SVG files are intentionally retained under the current guardrail. No Lighthouse score claim. |
 
 ## Remaining content considerations
+
+December 2026 follow-up: the owner requested visible leadership evidence,
+engagement comparison and best-fit scenarios. Those additions are server
+components using the existing palette and typography. Core evidence and the
+native table are in initial HTML, including responses to the named crawler user
+agents in local HTTP checks. The public revision date is fixed to the actual
+content update, used by the homepage sitemap and WebPage schema; Person links to
+the dated WebPage rather than carrying an unsupported dateModified property.
+This supersedes the initial audit's no-new-visible-content scope for these
+explicitly requested additions. It does not establish indexing or AI citations.
 
 The current h1 is a personal brand statement (“Curious by nature…”), rather than
 an explicit service heading. The new page title and description identify
@@ -46,11 +60,15 @@ No invisible SEO paragraphs or keywords were inserted.
 
 ## Confirmed public domain
 
-Michelle confirmed `https://michelleching.ca` after the initial audit. It is now
+After live verification found permanent redirects to www, Michelle confirmed
+`https://www.michelleching.ca` as the preferred public origin. It is now
 the shared default in `src/lib/seo.ts`, used by metadata, JSON-LD, the sitemap and
 generated discovery files. No hosting environment variable is required for this
 confirmed origin to work after deployment. `SITE_URL` remains an optional override
 if the public origin changes; an explicitly blank override blocks production.
+Older non-www or HTTP overrides for Michelle's domain normalize to HTTPS www.
+This aligns canonical, social, schema, sitemap and crawler-file URLs with the
+live redirect destination without changing any visible page content or styling.
 
 Regenerate and check with:
 
@@ -73,7 +91,7 @@ DNS change, deployment or AI-citation/ranking guarantee is part of this audit.
 ## Verification
 
 - Lint and TypeScript checks passed.
-- All 45 automated unit/regression tests passed, including nine SEO checks and
+- All 46 automated unit/regression tests passed, including ten SEO checks and
   coverage of the confirmed-domain default without deployment configuration.
 - The read-only live audit passed against raw HTTP responses: initial HTML,
   heading sequence, image attributes, parsed JSON-LD, robots.txt, llms.txt,

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { defaultSiteUrl, discoveryFiles, getSiteUrl, homeDescription, homeJsonLd, homeTitle, pageMetadata, profileRoles, profileTopics, publicSitemap, serializeJsonLd, serviceAreas, socialImageAlt } from "../src/lib/seo.ts";
+import { defaultSiteUrl, discoveryFiles, getSiteUrl, homeDescription, homeJsonLd, homeTitle, pageMetadata, profileRoles, profileTopics, profileUpdatedAt, publicSitemap, serializeJsonLd, serviceAreas, socialImageAlt } from "../src/lib/seo.ts";
 
 function withOrigin(value, run) {
   const original = process.env.SITE_URL;
@@ -41,13 +41,33 @@ test("configured metadata supplies matching absolute canonical and Open Graph UR
 }));
 
 test("the owner-confirmed public domain works without deployment environment configuration", () => withOrigin(undefined, () => {
-  assert.equal(defaultSiteUrl, "https://michelleching.ca");
-  assert.equal(getSiteUrl().href, "https://michelleching.ca/");
+  assert.equal(defaultSiteUrl, "https://www.michelleching.ca");
+  assert.equal(getSiteUrl().href, "https://www.michelleching.ca/");
   const metadata = pageMetadata(homeTitle, homeDescription, "/");
-  assert.equal(metadata.alternates.canonical, "https://michelleching.ca/");
+  assert.equal(metadata.alternates.canonical, "https://www.michelleching.ca/");
   assert.equal(metadata.openGraph.url, metadata.alternates.canonical);
   assert.equal(metadata.robots.index, true);
 }));
+
+test("legacy domain settings keep metadata, schema and discovery URLs on HTTPS www", () => {
+  for (const value of ["https://michelleching.ca", "http://michelleching.ca", "http://www.michelleching.ca", "https://www.michelleching.ca/"]) withOrigin(value, () => {
+    const origin = getSiteUrl();
+    const metadata = pageMetadata(homeTitle, homeDescription, "/");
+    assert.equal(origin.href, "https://www.michelleching.ca/");
+    assert.equal(metadata.alternates.canonical, origin.href);
+    assert.equal(metadata.openGraph.url, origin.href);
+    assert.equal(metadata.openGraph.images[0].url, "https://www.michelleching.ca/opengraph-image");
+    assert.equal(metadata.twitter.images[0].url, metadata.openGraph.images[0].url);
+    const schema = homeJsonLd("https://www.linkedin.com/in/chingmichelle/");
+    assert.equal(JSON.stringify(schema).includes('"https://michelleching.ca'), false);
+    assert.ok(schema["@graph"].every((entity) => entity.url === origin.href));
+    assert.deepEqual(publicSitemap(origin, []).map((entry) => entry.url), [origin.href]);
+    const { robots, llms } = discoveryFiles(origin);
+    assert.ok(robots.includes("Sitemap: https://www.michelleching.ca/sitemap.xml"));
+    assert.ok(llms.includes("https://www.michelleching.ca/#connect"));
+    assert.equal(llms.includes("https://michelleching.ca"), false);
+  });
+});
 
 test("an explicitly empty origin never invents a canonical or advertises indexing readiness", () => withOrigin("", () => {
   const metadata = pageMetadata(homeTitle, homeDescription, "/");
@@ -67,6 +87,10 @@ test("homepage JSON-LD links the person, website and page without unsupported ac
   assert.equal(website.publisher["@id"], person["@id"]);
   assert.equal(page.isPartOf["@id"], website["@id"]);
   assert.equal(page.mainEntity["@id"], person["@id"]);
+  assert.equal(person.subjectOf["@id"], page["@id"]);
+  assert.equal(page.dateModified, profileUpdatedAt);
+  assert.match(page.dateModified, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(person.dateModified, undefined, "dateModified applies to the linked WebPage, not Person.");
   assert.equal(person.image, "https://portfolio.example/images/michelle-ching-2025.jpg");
   assert.equal(person.award, "Marketing work recognized with 19+ industry awards");
   assert.equal(person.review, undefined);
@@ -90,7 +114,7 @@ test("profile expertise and coverage use valid Person-to-Service relationships",
     assert.equal(offer.itemOffered["@type"], "Service");
     assert.equal(offer.itemOffered.provider["@id"], person["@id"]);
     assert.deepEqual(offer.itemOffered.areaServed, serviceAreas);
-    assert.equal(offer.itemOffered.url, "https://michelleching.ca/#connect");
+    assert.equal(offer.itemOffered.url, "https://www.michelleching.ca/#connect");
     assert.equal(offer.price, undefined, "Do not invent retainer fees.");
   }
 }));
@@ -126,5 +150,6 @@ test("sitemap lists the public homepage and published PDFs, not studio, JSON API
     { id: "legacy-paper", publishedAt: "2026-12-10T09:00:00.000Z" },
   ]);
   assert.deepEqual(entries.map((entry) => entry.url), ["https://portfolio.example/", "https://portfolio.example/api/povs/paper", "https://portfolio.example/api/povs/legacy-paper"]);
+  assert.equal(entries[0].lastModified, profileUpdatedAt);
   assert.equal(entries[1].lastModified, "2026-12-10T10:00:00.000Z");
 });

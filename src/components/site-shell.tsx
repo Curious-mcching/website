@@ -9,9 +9,9 @@ export function SiteHeader({ anchorId = "top" }: { anchorId?: string | null }) {
   const HomeLink = anchorId === null ? "a" : Link;
   return (
     <header id={anchorId ?? undefined} className="site-header wrap">
-      <HomeLink href={anchorId === null ? "#top" : "/#top"} className="wordmark" aria-label="mc. Michelle Ching home">
-        <span className="monogram" aria-hidden="true">mc<span>.</span></span>
-        <span>Michelle Ching</span>
+      <HomeLink href={anchorId === null ? "#top" : "/#top"} className="wordmark" aria-label="Michelle Ching home">
+        <span className="monogram" aria-hidden="true"><span>M</span><span>C</span></span>
+        <span className="wordmark-copy"><span className="wordmark-name">Michelle Ching</span><span className="wordmark-note">Always curious</span></span>
       </HomeLink>
       <SiteNavigation isHome={anchorId === null} />
     </header>

@@ -1,7 +1,7 @@
 export const navigationItems = [
-  { id: "expertise", label: "Expertise" },
-  { id: "experience", label: "Leadership in Action" },
-  { id: "challenger", label: "Thought leadership" },
+  { id: "expertise", label: "Leadership" },
+  { id: "experience", label: "Impact" },
+  { id: "challenger", label: "Perspectives" },
   { id: "connect", label: "Let’s connect" },
 ] as const;
 

@@ -205,6 +205,12 @@ leadership. Its primary recruiting CTA preselects Leadership opportunities in
 the existing form; capability-card links lead to Leadership in Action. The
 smaller advisory panel retains its separate advisory-prefilled contact route.
 
+The approved header/hero design keeps the existing copy and artwork,
+but uses a wider headline, a two-column introduction/availability area on desktop,
+and natural stacking on phones. Navigation labels are Leadership, Impact and
+Perspectives, with a separate contact action. The MC/name treatment uses HTML
+text and existing system/site fonts; no logo-image or font dependency is added.
+
 `profileUpdatedAt` records the real content revision date. Change it when the
 profile meaningfully changes, rather than generating a new date on every build.
 It supplies homepage sitemap `lastModified`, WebPage `dateModified` and the

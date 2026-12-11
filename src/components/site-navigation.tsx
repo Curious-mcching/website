@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { getCurrentNavigationId, navigationItems, type NavigationId } from "@/lib/navigation";
-import { Arrow } from "./arrow";
 
 export function SiteNavigation({ isHome }: { isHome: boolean }) {
   const navRef = useRef<HTMLElement>(null);
@@ -111,7 +110,7 @@ export function SiteNavigation({ isHome }: { isHome: boolean }) {
           <Link key={id} href={hrefFor(id)} onClick={() => navigateTo(id)} aria-current={current === id ? "location" : undefined}>{label}</Link>
         ))}
       </nav>
-      <Link href={hrefFor("connect")} className="header-contact" onClick={() => navigateTo("connect")} aria-current={current === "connect" ? "location" : undefined}>Let’s connect <Arrow /></Link>
+      <Link href={hrefFor("connect")} className="header-contact" onClick={() => navigateTo("connect")} aria-current={current === "connect" ? "location" : undefined}>Let’s connect</Link>
       </div>
     </>
   );

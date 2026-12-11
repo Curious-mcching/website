@@ -10,15 +10,19 @@ import { HomeHeader } from "@/components/home-header";
 import { LogoCarousel } from "@/components/logo-carousel";
 import { LeadershipLearning } from "@/components/leadership-learning";
 import { ExperienceLensArt, MarketingGrowthLoop, PerspectiveArtwork } from "@/components/experience-perspectives";
-import { PovLibrary } from "@/components/pov-library";
+import { PublishedLibrary } from "@/components/published-library";
 import { PageMotion } from "@/components/page-motion";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
 import { offerings } from "@/lib/portfolio";
 import { pillars } from "@/lib/thought-leadership";
+import { homeDescription, homeJsonLd, homeTitle, pageMetadata, serializeJsonLd } from "@/lib/seo";
+
+export const metadata = pageMetadata(homeTitle, homeDescription, "/");
 
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeJsonLd(contactLinkedIn)) }} />
       <HomeHeader><SiteHeader anchorId={null} /></HomeHeader>
       <main id="main" tabIndex={-1} className="editorial-home">
         <PageMotion />
@@ -35,7 +39,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-art" aria-hidden="true">
-            <Image src="/images/layered-possibilities-hero.png" alt="" fill sizes="100vw" preload />
+            <Image src="/images/layered-possibilities-hero.png" alt="Overlapping translucent shapes in lavender and green on a deep purple background" fill sizes="100vw" preload />
           </div>
           <div className="hero-bottom wrap"><span>Michelle Ching <span className="hero-signoff-dot" aria-hidden="true">·</span> Always curious</span><a href="#throughline">Discover the throughline <Arrow /></a></div>
         </section>
@@ -128,7 +132,7 @@ export default function Home() {
               <ContactEntryLink className="button section-invitation" conversation="advisory">Start with a question <Arrow /></ContactEntryLink>
             </div>
             <div className="collaboration-intro-art" aria-hidden="true">
-              <Image src="/images/collaboration-editorial-dawn.png" alt="" fill sizes="(max-width: 760px) 100vw, 42vw" />
+              <Image src="/images/collaboration-editorial-dawn.png" alt="Sunrise over mist-covered hills" fill sizes="(max-width: 760px) 100vw, 42vw" />
             </div>
           </div>
           <div className="collaboration-grid">
@@ -152,7 +156,7 @@ export default function Home() {
             </div>
             <div className="section-heading leadership-intro" data-reveal>
               <div><p className="eyebrow section-label">LEADERSHIP IN ACTION</p><h2 id="work-title">Different challenges. One challenger mindset.</h2><div className="leadership-copy"><p>From challenging industry giants to driving reinvention within established organizations, my career has taken me across both sides of the challenger equation. My perspective has been shaped by both agency and executive leadership—across categories, business models and very different customer needs.</p><p>Different environments. Different complexities. But one consistent belief: meaningful progress begins when we question the conventional, see possibilities others might miss, and bring people together to make them happen.</p><p>Here are four experiences that have shaped how I think, lead and create change.</p></div><a className="button section-invitation" href="#challenger">Explore my thinking <Arrow /></a></div>
-              <div className="leadership-intro-art" aria-hidden="true"><div className="leadership-art-bleed"><Image src="/images/leadership-perspectives.png" alt="" fill sizes="(max-width: 760px) 100vw, (max-width: 1280px) 50vw, calc((100vw - 1280px) / 2 + 600px)" /></div></div>
+              <div className="leadership-intro-art" aria-hidden="true"><div className="leadership-art-bleed"><Image src="/images/leadership-perspectives.png" alt="Layered lavender and green shapes surrounding a light-filled centre" fill sizes="(max-width: 760px) 100vw, (max-width: 1280px) 50vw, calc((100vw - 1280px) / 2 + 600px)" /></div></div>
             </div>
             <div className="leadership-stories">
               <details className="leadership-story" name="leadership-stories">
@@ -212,24 +216,30 @@ export default function Home() {
                   <h3 id="leadership-story-03">
                   <span className="leadership-number" aria-hidden="true">03</span>
                   <span className="leadership-story-heading">
-                    <span className="small-label">CUSTOMER-LED TRANSFORMATION</span>
-                    <span className="leadership-story-title">From transactions to meaningful relationships.</span>
+                    <span className="small-label">Customer Growth &amp; Retention</span>
+                    <span className="leadership-story-title">Growth doesn’t stop at acquisition.</span>
                   </span>
                   <span className="leadership-toggle" aria-hidden="true"><span className="leadership-toggle-label">Explore story</span><span className="leadership-toggle-icon" /></span>
                   </h3>
                 </summary>
                   <div className="leadership-story-copy">
-                    <p><strong>What if we stopped designing around what businesses want to say—and started with what customers actually need?</strong></p>
-                    <dl className="leadership-contribution" aria-label="Customer-led transformation contribution">
-                      <div><dt>My role</dt><dd>Helped modernize customer onboarding and engagement within a large financial institution.</dd></div>
-                      <div><dt>Strategic focus</dt><dd>Bring customer insight, data, technology and cross-functional teams together around the customer relationship.</dd></div>
+                    <p><strong>The first conversion is the beginning of the relationship.</strong></p>
+                    <dl className="leadership-contribution" aria-label="Customer growth and retention contribution">
+                      <div><dt>The challenge</dt><dd>Move beyond standardized, campaign-led communications toward timely, relevant customer experiences.</dd></div>
+                      <div><dt>My contribution</dt><dd>I helped modernize customer onboarding and engagement within a large financial institution, bringing customer insight, data, technology and cross-functional teams together.</dd></div>
                     </dl>
-                    <p>Throughout my career, I&apos;ve believed that sustainable growth begins with understanding people, not simply products or channels.</p>
-                    <p>The opportunity was to move beyond standardized, campaign-led communications toward more connected, timely and relevant customer experiences.</p>
-                    <p>That meant bringing together customer insight, data, technology and cross-functional teams to rethink how relationships are built and nurtured over time.</p>
-                    <p>It reinforced my conviction that transformation isn&apos;t just about introducing new technology. It&apos;s about reimagining the experience technology makes possible.</p>
-                    <p><strong>What it taught me:</strong> The best innovation often starts with a simple shift in perspective—from what an organization wants to deliver to what a person genuinely values.</p>
-                    <p><em>Customer experience · Personalization · Digital transformation · Human-centred innovation</em></p>
+                    <section className="customer-growth-lifecycle" aria-labelledby="customer-growth-lifecycle-title">
+                      <span className="small-label">MY LIFECYCLE LENS</span>
+                      <h4 id="customer-growth-lifecycle-title">Give people a reason <em>to stay.</em></h4>
+                      <ul className="customer-growth-stages" aria-label="Connected customer lifecycle priorities">
+                        <li><span className="customer-growth-marker" aria-hidden="true">01</span><h5>Onboard</h5><p>Make the start feel relevant.</p></li>
+                        <li><span className="customer-growth-marker" aria-hidden="true">02</span><h5>Engage</h5><p>Connect each interaction to customer needs.</p></li>
+                        <li><span className="customer-growth-marker" aria-hidden="true">03</span><h5>Retain &amp; reconnect</h5><p>Bring retention, reactivation and winback into the plan.</p></li>
+                      </ul>
+                    </section>
+                    <div className="customer-growth-example"><span className="small-label">BEYOND BANKING</span><p>My agency experience includes holistic CRM strategy and customer experience for Purolator, spanning the customer lifecycle through to winback.</p></div>
+                    <p><strong>What it taught me:</strong> Start with what customers value, then connect the people, communications and capabilities needed to support the relationship over time.</p>
+                    <p><em>Customer onboarding · Lifecycle &amp; CRM · Retention &amp; winback · Cross-functional leadership</em></p>
                   </div>
               </details>
               <details className="leadership-story" name="leadership-stories">
@@ -259,7 +269,7 @@ export default function Home() {
                   </div>
               </details>
             </div>
-            <ContactEntryLink className="text-link leadership-contact" conversation="executive">Discuss an executive opportunity <Arrow /></ContactEntryLink>
+            <ContactEntryLink className="text-link leadership-contact">Let’s explore how we could work together <Arrow /></ContactEntryLink>
           </div>
         </section>
 
@@ -281,7 +291,7 @@ export default function Home() {
         <section id="perspectives" tabIndex={-1} className="perspectives-section" aria-labelledby="perspectives-title">
           <div className="wrap">
           <div className="section-heading stacked-intro" data-reveal><div><p className="eyebrow section-label">POVS, IDEAS & PERSPECTIVES</p><h2 id="perspectives-title">The thinking <em>in progress.</em></h2><p className="section-intro-copy">Questions, observations and papers across three connected themes.</p></div></div>
-          <PovLibrary />
+          <PublishedLibrary />
           </div>
         </section>
 

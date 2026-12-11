@@ -1,6 +1,7 @@
 import { getPovs, savePov } from "@/lib/povs";
 import { pillars, writingFormats, type WritingFormat } from "@/lib/thought-leadership";
 import { validatePublishingFields } from "@/lib/publishing-validation";
+import { revalidateTag } from "next/cache";
 
 export async function GET() {
   return Response.json(await getPovs(), { headers: { "Cache-Control": "no-store" } });
@@ -43,6 +44,7 @@ export async function POST(request: Request) {
   }
   try {
     const record = await savePov({ title, summary, experience, kind: kind as WritingFormat, topic: pillar.title, pillar: pillar.id, hasPdf }, pdf);
+    revalidateTag("published-povs", { expire: 0 });
     return Response.json(record, { status: 201 });
   } catch {
     return Response.json({ error: "The piece could not be saved. Please try again." }, { status: 500 });

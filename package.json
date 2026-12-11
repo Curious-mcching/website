@@ -3,13 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/generate-discovery.mjs --development",
     "dev": "next dev --hostname 127.0.0.1",
+    "prebuild": "node scripts/generate-discovery.mjs --require-url",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test:publishing": "node scripts/test-publishing.mjs",
-    "test:contact": "node --test scripts/test-contact.mjs"
+    "test:contact": "node --test scripts/test-contact.mjs",
+    "seo:generate": "node scripts/generate-discovery.mjs",
+    "test:seo": "node --test scripts/test-seo.mjs",
+    "test:seo:live": "node scripts/test-seo-live.mjs"
   },
   "dependencies": {
     "next": "16.4.0",
@@ -17,12 +22,13 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "^4",
+    "@tailwindcss/postcss": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.0",
+    "postcss": "8.5.23",
     "tailwindcss": "^4",
     "typescript": "^5"
   },

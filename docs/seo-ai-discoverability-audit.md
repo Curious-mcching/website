@@ -1,0 +1,111 @@
+# SEO and AI discoverability audit
+
+Date: December 10, 2026
+
+## Scope and visual guardrails
+
+Audited the existing Next.js site against the exact rules now saved in root
+AGENTS.md. The public HTML site currently has one page, `/`, with section anchors.
+`/studio` is an existing development-only publishing workspace; it returns 404
+in production. Contact and publishing APIs are services, not HTML landing pages.
+Published PDFs are public documents when present.
+
+No CSS, layout, visible page copy, heading tags or image formats/paths were
+changed for this audit. Earlier pending customer-growth edits remain intact.
+
+## Findings and implementation
+
+| Area | Finding | Action / current status |
+| --- | --- | --- |
+| Root instructions | Existing filename was lowercase and contained different project rules. | Saved the supplied rules as `AGENTS.md`, reread it and registered the uppercase filename in Git. No extra rules were appended. |
+| Search metadata | Homepage description was too long; canonical and Open Graph fields were absent. | Added a homepage title under 60 characters and description under 155 characters, shared URL validation and route-specific metadata using the confirmed `https://michelleching.ca` origin. |
+| Local studio | Inherited homepage metadata. | Added a unique title/description, `noindex, follow` and WebPage JSON-LD. Existing production 404 remains. |
+| Crawler access | No robots file. | Generated `public/robots.txt` permitting `*`, GPTBot, ClaudeBot, Google-Extended, PerplexityBot and OAI-SearchBot. The Sitemap directive points to `https://michelleching.ca/sitemap.xml`. |
+| Sitemap | No sitemap. | Added the framework `/sitemap.xml` route. Includes the public homepage and published PDFs; excludes studio, JSON endpoints and hash fragments. The live local route now lists the confirmed public homepage. |
+| AI-readable summary | No llms.txt. | Generated `public/llms.txt` with purpose, core offerings and real absolute section links at `michelleching.ca`. |
+| Structured data | No JSON-LD. | Added connected Person, WebSite and WebPage entities for the homepage. Uses the existing confirmed LinkedIn profile and portrait path, without invented awards, results or testimonials. JSON serialization escapes `<`. |
+| Server rendering | Core sections were already server-rendered; writing cards depended on client fetch. | Added a cached server snapshot for the existing writing component. Its client fetch/filter behavior and final appearance remain. A publication invalidates the writing/sitemap cache tag. |
+| Heading hierarchy | One h1 on each existing page; no skipped levels in homepage server HTML. | Preserved the existing tags and their exact appearance. No semantic tag replacement was needed. |
+| Images | Framework Image components already provide dimensions or responsive fill. Several artworks/posters had empty alt text. | Inspected the four local artworks and added concise visual descriptions; film thumbnails use their supplied titles. Existing aria-hidden artwork wrappers and labelled play buttons remain. Duplicate decorative logo icons keep empty alt. No image converted, moved or renamed. |
+| Semantic content | Existing lists cover offerings, capabilities, credentials and lifecycle stages. SVG numbers are decorative and the main labels are HTML text. | Preserved existing semantic lists and readable HTML. No canvas-only primary content found. No comparison/spec table is currently needed in the website UI. |
+| FAQ applicability | Leadership disclosures are stories, not factual FAQ question/answer blocks. | No FAQPage markup or fabricated Q&A added. |
+| Mobile/performance | Core copy uses readable sizes and existing touch/focus behavior. Smaller existing labels and control text remain. | Preserved styling and motion. Framework image optimization remains; source PNG/JPEG/SVG files are intentionally retained under the current guardrail. No Lighthouse score claim. |
+
+## Remaining content considerations
+
+The current h1 is a personal brand statement (“Curious by nature…”), rather than
+an explicit service heading. The new page title and description identify
+Michelle and her fractional CMO/marketing leadership offering. Changing the
+visible h1 copy would be an editorial decision and was not done in this audit.
+
+The question-shaped contact headline is an invitation, followed by the approved
+contact prompt. It is not a conventional Q&A block. A literal answer-first rewrite
+would change visible copy and wrapping, so it was deferred under the guardrail.
+No invisible SEO paragraphs or keywords were inserted.
+
+## Confirmed public domain
+
+Michelle confirmed `https://michelleching.ca` after the initial audit. It is now
+the shared default in `src/lib/seo.ts`, used by metadata, JSON-LD, the sitemap and
+generated discovery files. No hosting environment variable is required for this
+confirmed origin to work after deployment. `SITE_URL` remains an optional override
+if the public origin changes; an explicitly blank override blocks production.
+
+Regenerate and check with:
+
+```text
+npm run seo:generate
+npm run test:seo
+npm run test:seo:live
+npm run build
+```
+
+The generator runs automatically before dev/build as well. The initial missing
+domain condition is resolved: homepage metadata allows indexing, canonical and
+Open Graph URL tags are present, robots advertises the sitemap and the sitemap
+contains the homepage URL. Studio remains noindex and development-only.
+
+Do not submit the sitemap to a search console until the production domain and
+deployment are verified. No search-console submission, external indexing test,
+DNS change, deployment or AI-citation/ranking guarantee is part of this audit.
+
+## Verification
+
+- Lint and TypeScript checks passed.
+- All 44 automated unit/regression tests passed, including eight SEO checks and
+  coverage of the confirmed-domain default without deployment configuration.
+- The read-only live audit passed against raw HTTP responses: initial HTML,
+  heading sequence, image attributes, parsed JSON-LD, robots.txt, llms.txt,
+  sitemap.xml and local studio metadata. Confirmed the public-domain canonical,
+  og:url, schema entity URLs, indexing state and absolute llms.txt links.
+  Next normalizes root metadata URLs without a trailing slash; the live check
+  compares normalized URLs rather than assuming one serialization.
+- Byte hashes of both CSS files and all existing image/logo files matched the
+  captured baseline, including names and paths.
+- Browser comparison at 390px and 1280px confirmed identical heading text/font
+  sizes/line heights/weights, no horizontal overflow and matching settled section
+  dimensions. Early samples during the existing accordion transition were not
+  treated as layout regressions; settled leadership heights matched exactly.
+- Production build now passes after replacing the custom Tailwind Turbopack
+  loader with the standard PostCSS integration at the same Tailwind version.
+  Turbopack remains enabled. Static generation and TypeScript completed.
+  A temporarily served production build passed the raw-HTTP audit, including
+  canonical/schema URLs and production studio/upload restrictions. Phone/desktop
+  style and section-geometry comparisons matched the earlier baseline. See0253.
+- No real contact submission, disposable publication, physical-device,
+  screen-reader, new axe or external schema-validator test for this task. The
+  new publication cache invalidation has type/source verification, not a fresh
+  end-to-end upload check.
+
+## Technical references
+
+- [Next.js metadata](https://nextjs.org/docs/app/api-reference/functions/generate-metadata)
+  and installed Next 16.4 guides for sitemap, cache tags and JSON-LD.
+- [Google robots specification](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec):
+  Sitemap directives use absolute URLs.
+- [OpenAI crawler documentation](https://developers.openai.com/api/docs/bots):
+  OAI-SearchBot is the search crawler, distinct from GPTBot.
+- [llms.txt proposal](https://llmstxt.org/): a machine-readable site summary;
+  publishing it does not establish that every AI service will use it.
+- [Google structured-data policies](https://developers.google.com/search/docs/appearance/structured-data/sd-policies):
+  structured data must represent the actual content rather than invented claims.

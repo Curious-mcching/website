@@ -14,9 +14,9 @@ const rubik = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Michelle Ching — Growth, brand & a challenger mindset",
+  title: "Michelle Ching | Marketing Leadership",
   description:
-    "Marketing and growth leadership grounded in customer insight, courageous creativity, and commercial discipline. Explore Michelle Ching's experience, ways to collaborate, and Challenger Mindset perspectives.",
+    "Marketing leadership, fractional CMO and advisory grounded in customer insight, clear strategy and commercial discipline.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

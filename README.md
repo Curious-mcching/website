@@ -148,7 +148,42 @@ The origin remote is https://github.com/Curious-mcching/website.
 The local branch is main. Git commit identity is configured locally as
 Michelle Ching <mc.ching@gmail.com>.
 
-Read agents.md and relevant .devcontext/NNNN-description.md records before
+Read AGENTS.md and relevant .devcontext/NNNN-description.md records before
 making changes. Add new records for work, decisions, fixes, and verification;
 never rewrite existing records. Use semantic commit prefixes such as feat,
 fix, docs, refactor, or chore. ADR 0004 supersedes the initial pnpm decision.
+
+## SEO and AI discoverability
+
+See [the audit](docs/seo-ai-discoverability-audit.md) for implementation and
+remaining checks. The public site is one homepage; section anchors are not
+separate sitemap pages. `/studio` remains local-only and noindex.
+
+The owner-confirmed public origin is `https://michelleching.ca`, configured as
+the shared default in `src/lib/seo.ts`. It works locally and after deployment
+without an additional environment setting. `SITE_URL` can explicitly override
+the public origin if it changes; use protocol and domain without a path, query
+or fragment. Existing email-service credentials remain separate.
+
+`npm run seo:generate` writes `public/robots.txt` and `public/llms.txt`; it runs
+before dev/build too. Canonical/Open Graph/schema URLs, the robots Sitemap
+directive and sitemap entries all use the same configured origin. An explicitly
+empty `SITE_URL` disables absolute URLs and indexing, and blocks the production
+prebuild; do not set an empty override.
+
+`npm run test:seo` tests metadata, JSON-LD escaping, crawler rules and sitemap
+coverage. With the local preview running, `npm run test:seo:live` checks actual
+server HTML and discovery endpoints without submitting a form.
+
+## CSS build pipeline
+
+Tailwind runs through `@tailwindcss/postcss` in `postcss.config.mjs`, following
+the documented Next.js integration. The previous custom Turbopack CSS-loader
+rule caused the production CSS worker to exit before connecting on this machine.
+Development and production still use Turbopack; no webpack fallback is needed.
+The Tailwind version, source stylesheets, image assets and design are preserved.
+
+`npm run build` now completes successfully. To check a locally running production
+server, set `TEST_BASE_URL` to its loopback URL and run
+`npm run test:seo:live -- --production`. This checks public metadata and confirms
+the local-only studio is not exposed in production.

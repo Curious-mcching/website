@@ -47,7 +47,7 @@ export function ChallengerFilms({ id, eyebrow, title, intro, films }: Challenger
                 />
               ) : (
                 <button type="button" className="campaign-poster" onClick={() => setPlayingId(film.id)} aria-label={`Play film: ${film.title}`}>
-                  <Image src={`https://i.ytimg.com/vi/${film.id}/hqdefault.jpg`} alt="" fill sizes={index === 0 ? "(max-width: 760px) calc(100vw - 80px), (max-width: 1280px) 80vw, 850px" : "(max-width: 760px) calc(100vw - 80px), (max-width: 1280px) 40vw, 420px"} />
+                  <Image src={`https://i.ytimg.com/vi/${film.id}/hqdefault.jpg`} alt={`${film.title} — film thumbnail`} fill sizes={index === 0 ? "(max-width: 760px) calc(100vw - 80px), (max-width: 1280px) 80vw, 850px" : "(max-width: 760px) calc(100vw - 80px), (max-width: 1280px) 40vw, 420px"} />
                   <span className="campaign-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M9 5 19 12 9 19Z" fill="currentColor" /></svg></span>
                   <span className="campaign-play-label" aria-hidden="true">Play film</span>
                 </button>

@@ -3,6 +3,7 @@ import { Arrow } from "./arrow";
 import { SiteNavigation } from "./site-navigation";
 import { ContactEntryLink } from "./contact-entry-link";
 import { contactLinkedIn } from "@/lib/contact";
+import { profileUpdatedAt } from "@/lib/seo";
 
 export function SiteHeader({ anchorId = "top" }: { anchorId?: string | null }) {
   const HomeLink = anchorId === null ? "a" : Link;
@@ -20,7 +21,7 @@ export function SiteHeader({ anchorId = "top" }: { anchorId?: string | null }) {
 export function SiteFooter() {
   return (
     <footer className="site-footer wrap">
-      <span>© Michelle Ching</span>
+      <span className="footer-identity"><span>© Michelle Ching</span><span className="profile-freshness">Updated <time dateTime={profileUpdatedAt}>December 2026</time></span></span>
       <span>Toronto, Canada · Always curious.</span>
       <div>
         <ContactEntryLink className="footer-contact">Let’s connect <Arrow /></ContactEntryLink>

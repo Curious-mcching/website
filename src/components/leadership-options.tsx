@@ -1,6 +1,6 @@
 import { Arrow } from "@/components/arrow";
 import { ContactEntryLink } from "@/components/contact-entry-link";
-import { bestFitScenarios, careerImpact, leadershipComparison, profileUpdatedAt } from "@/lib/seo";
+import { bestFitScenarios, careerImpact } from "@/lib/seo";
 
 export function CareerImpact() {
   return (
@@ -22,8 +22,8 @@ export function LeadershipOptions() {
       <section id="best-fit" tabIndex={-1} className="leadership-fit" aria-labelledby="leadership-fit-title">
         <header className="leadership-options-heading">
           <p className="eyebrow section-label">THE RIGHT PERSPECTIVE FOR YOUR NEXT CHAPTER</p>
-          <h3 id="leadership-fit-title">Where could we make <em>the biggest difference?</em></h3>
-          <p>I work with founders, boards and leadership teams who need senior marketing judgment and a practical way forward. These are challenges where my experience can bring a different perspective.</p>
+          <h3 id="leadership-fit-title">Where I can make <em>the biggest difference.</em></h3>
+          <p>I bring strategic clarity, commercial discipline and the ability to bring teams together around change. Here’s how that experience can help organizations facing their next growth or transformation challenge.</p>
         </header>
         <div className="leadership-fit-grid">
           {bestFitScenarios.map((scenario, index) => (
@@ -34,23 +34,16 @@ export function LeadershipOptions() {
           ))}
         </div>
       </section>
-      <section id="leadership-models" tabIndex={-1} className="leadership-models" aria-labelledby="leadership-models-title">
-        <header className="leadership-options-heading">
-          <p className="eyebrow section-label">A MODEL THAT FITS YOUR BUSINESS</p>
-          <h3 id="leadership-models-title">What kind of marketing leadership <em>do you need?</em></h3>
-          <p>A fractional CMO leads alongside your team; an executive marketing advisor helps you make sharper strategic decisions. A full-time VP or CMO owns the function as a permanent member of your organization.</p>
+      <section id="leadership-models" tabIndex={-1} className="leadership-support" aria-labelledby="leadership-support-title">
+        <header className="leadership-support-heading">
+          <h3 id="leadership-support-title">Also available for select engagements.</h3>
         </header>
-        <p id="leadership-table-help" className="leadership-table-help">Swipe or scroll to compare all three roles.</p>
-        <div className="leadership-table-scroll" role="region" aria-labelledby="leadership-models-title" aria-describedby="leadership-table-help" tabIndex={0}>
-          <table className="leadership-comparison">
-            <caption>Compare the stage, scope and engagement model that fit your needs.</caption>
-            <thead><tr><th scope="col">Consideration</th><th scope="col">Fractional CMO</th><th scope="col">Executive Marketing Advisor</th><th scope="col">Full-Time VP/CMO</th></tr></thead>
-            <tbody>{leadershipComparison.map((row) => <tr key={row.criterion}><th scope="row">{row.criterion}</th><td>{row.fractional}</td><td>{row.advisory}</td><td>{row.fullTime}</td></tr>)}</tbody>
-          </table>
+        <div className="leadership-support-options">
+          <article><h4>Fractional CMO</h4><p>Hands-on leadership to connect strategy, priorities and execution.</p></article>
+          <article><h4>Marketing Advisory</h4><p>A strategic sounding board for growth, brand and transformation decisions.</p></article>
         </div>
-        <div className="leadership-models-footer">
-          <ContactEntryLink className="text-link" conversation="advisory">Let’s find the right way to work together <Arrow /></ContactEntryLink>
-          <p className="profile-freshness">Updated <time dateTime={profileUpdatedAt}>December 2026</time></p>
+        <div className="leadership-support-footer">
+          <ContactEntryLink className="text-link" conversation="advisory">Let’s connect <Arrow /></ContactEntryLink>
         </div>
       </section>
     </div>

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import env from "@next/env";
-import { bestFitScenarios, careerImpact, getSiteUrl, homeDescription, homeTitle, leadershipComparison, profileUpdatedAt } from "../src/lib/seo.ts";
+import { bestFitScenarios, careerImpact, getSiteUrl, homeDescription, homeTitle, profileUpdatedAt } from "../src/lib/seo.ts";
 
 env.loadEnvConfig(process.cwd(), true);
 const base = new URL(process.env.TEST_BASE_URL || "http://127.0.0.1:3000");
@@ -18,7 +18,9 @@ const body = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<s
 assert.equal((body.match(/<h1\b/gi) || []).length, 1, "Homepage must have exactly one h1.");
 const levels = [...body.matchAll(/<h([1-6])\b/gi)].map((match) => Number(match[1]));
 assert.ok(levels.every((level, index) => index === 0 || level <= levels[index - 1] + 1), "Homepage headings must not skip levels.");
-assert.ok(body.includes("I help organizations figure out"), "Core introduction must be in server HTML.");
+assert.ok(body.includes("I help organizations identify"), "Core introduction must be in server HTML.");
+assert.ok(body.includes("Exploring my next full-time senior marketing leadership role."));
+assert.ok(body.includes("Also open to select fractional CMO and advisory engagements."));
 assert.ok(body.includes("Growth doesn’t stop at acquisition."), "Expanded story copy must be in server HTML.");
 assert.ok(body.includes("Let’s explore how we could work together"));
 const readableBody = body.replace(/&amp;/g, "&");
@@ -30,12 +32,14 @@ for (const scenario of bestFitScenarios) {
   assert.ok(readableBody.includes(scenario.title), "Best-fit headings must be server-rendered.");
   assert.ok(readableBody.includes(scenario.description));
 }
-const comparison = body.match(/<table\b[^>]*>[\s\S]*?<\/table>/)?.[0];
-assert.ok(comparison, "The leadership comparison must be a native table in server HTML.");
-assert.equal((comparison.match(/<th scope="col"/g) || []).length, 4);
-assert.equal((comparison.match(/<th scope="row"/g) || []).length, 4);
-for (const row of leadershipComparison) for (const value of Object.values(row)) assert.ok(comparison.includes(value));
-assert.ok(body.includes(`<time dateTime="${profileUpdatedAt}">December 2026</time>`) || body.includes(`<time datetime="${profileUpdatedAt}">December 2026</time>`));
+assert.equal(body.includes('class="leadership-comparison"'), false, "The comparison table must be removed.");
+assert.ok(body.includes("Where I can make"));
+assert.ok(body.includes("Also available for select engagements."));
+const footer = body.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
+assert.ok(footer?.includes(`<time dateTime="${profileUpdatedAt}">December 2026</time>`) || footer?.includes(`<time datetime="${profileUpdatedAt}">December 2026</time>`), "The visible profile date must be in the footer.");
+const supportSection = body.match(/<section\b[^>]*id="leadership-models"[\s\S]*?<\/section>/)?.[0];
+assert.ok(supportSection?.includes("Let’s connect"));
+assert.equal(supportSection?.includes("profile-freshness"), false, "The secondary offering must not contain the date.");
 assert.ok(body.includes("Ideas are taking shape.") || body.includes('class="pov-card"'), "Writing library must be server-rendered, not only fetched after hydration.");
 assert.ok(html.includes(`<title>${homeTitle.replace(/&/g, "&amp;")}</title>`));
 assert.ok(html.includes(`name="description" content="${homeDescription}"`));
@@ -111,9 +115,10 @@ for (const agent of ["OAI-SearchBot", "PerplexityBot", "GPTBot", "Google-Extende
   const response = await fetch(base, { headers: { "User-Agent": agent } });
   assert.equal(response.status, 200, `${agent} must receive the homepage.`);
   const crawlerHtml = await response.text();
-  assert.ok(crawlerHtml.includes("I help organizations figure out"));
+  assert.ok(crawlerHtml.includes("I help organizations identify"));
   assert.ok(crawlerHtml.includes("New-client acquisition growth"));
-  assert.ok(crawlerHtml.includes('<table class="leadership-comparison">'));
+  assert.ok(crawlerHtml.includes("Exploring my next full-time senior marketing leadership role."));
+  assert.equal(crawlerHtml.includes('class="leadership-comparison"'), false);
   assert.ok(crawlerHtml.includes('type="application/ld+json"'));
 }
 
@@ -125,5 +130,5 @@ if (process.argv.includes("--production")) {
   assert.ok(studio.includes('name="robots" content="noindex, follow"'));
   assert.equal((studio.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").match(/<h1\b/gi) || []).length, 1);
 }
-console.log("PASS: raw server HTML, leadership evidence/table, crawler user agents, freshness, headings, images, JSON-LD and discovery files.");
+console.log("PASS: full-time leadership positioning, secondary offerings, SSR evidence, crawler access, metadata, freshness and discovery files.");
 if (!origin) console.log("DOMAIN PENDING: canonical URLs, og:url, the absolute robots Sitemap directive and nonempty sitemap require SITE_URL.");

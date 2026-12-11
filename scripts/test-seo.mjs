@@ -99,12 +99,13 @@ test("homepage JSON-LD links the person, website and page without unsupported ac
 
 test("profile expertise and coverage use valid Person-to-Service relationships", () => withOrigin(undefined, () => {
   const person = homeJsonLd("https://www.linkedin.com/in/chingmichelle/")["@graph"][0];
-  assert.deepEqual(person.jobTitle, ["Fractional CMO", "Executive Marketing Advisor", "Keynote Speaker"]);
+  assert.deepEqual(person.jobTitle, ["Senior Marketing Leader", "Fractional CMO", "Executive Marketing Advisor", "Keynote Speaker"]);
   assert.deepEqual(person.jobTitle, profileRoles);
   assert.deepEqual(person.knowsAbout, profileTopics);
   assert.deepEqual(person.sameAs, ["https://www.linkedin.com/in/chingmichelle/"]);
   assert.ok(person.description.includes("20+ years"));
   assert.ok(person.description.includes("19+ industry awards"));
+  assert.ok(person.description.includes("next full-time senior marketing leadership role"));
   assert.deepEqual(person.alumniOf.map((organization) => organization.name), ["RBC", "HSBC Canada"]);
   assert.equal(person.worksFor, undefined, "Former employers must not be presented as current employment.");
   assert.equal(person.areaServed, undefined, "areaServed belongs on the linked services, not Person.");

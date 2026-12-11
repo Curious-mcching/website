@@ -30,10 +30,11 @@ export default function Home() {
         <section id="top" tabIndex={-1} className="hero" aria-labelledby="hero-title">
           <header className="hero-copy">
             <h1 id="hero-title">Curious by nature.<br /><em>A challenger<br />at heart.</em></h1>
-            <p className="hero-positioning"><strong>Executive marketing leadership</strong><span>Fractional CMO <span aria-hidden="true">·</span> Advisory</span></p>
+            <p className="hero-positioning"><strong>Senior marketing leadership</strong><span>for growth and transformation.</span></p>
             <div className="hero-description">
-              <p>I help organizations figure out what’s holding back growth, decide where to focus, and work alongside their teams to make it happen—bringing clear strategy and hands-on marketing leadership.</p>
-              <p>I’m a challenger at heart. I ask the hard questions, especially when the playbook that got you here has stopped working. Then I help connect the people, priorities and actions needed to move forward.</p>
+              <p>I help organizations identify what’s holding back growth, decide where to focus, and bring teams together to make it happen—combining clear strategy, breakthrough creativity and commercial discipline.</p>
+              <p>I’m a challenger at heart. I ask the hard questions, especially when the playbook that got you here has stopped working.</p>
+              <p className="hero-availability"><strong>Exploring my next full-time senior marketing leadership role.</strong><span>Also open to select fractional CMO and advisory engagements.</span></p>
             </div>
             <div className="hero-actions">
               <a className="button button-dark" href="#experience">See leadership in action <Arrow /></a>

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
   title: "Michelle Ching | Marketing Leadership",
   description:
-    "Marketing leadership, fractional CMO and advisory grounded in customer insight, clear strategy and commercial discipline.",
+    "Senior marketing leadership for growth and transformation, grounded in customer insight, clear strategy and commercial discipline.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

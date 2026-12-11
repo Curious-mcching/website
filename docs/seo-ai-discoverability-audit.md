@@ -48,6 +48,17 @@ the dated WebPage rather than carrying an unsupported dateModified property.
 This supersedes the initial audit's no-new-visible-content scope for these
 explicitly requested additions. It does not establish indexing or AI citations.
 
+Later December 11 positioning refinement: full-time senior marketing leadership
+is the primary opportunity. The intro, metadata, Person description/role ordering,
+AI summary and social card now reflect that priority. The comparison table and
+its obsolete styles/data were removed; a compact Fractional & advisory section
+retains the existing #leadership-models anchor and advisory contact pathway.
+Metrics, best-fit scenarios, schema freshness and preferred www URLs remain.
+
+The scenario heading now states Michelle's contribution directly, with concise
+action-focused descriptions in all four cards. The secondary offering sits in a
+subtle existing-palette panel; the visible update date is in the shared footer.
+
 The current h1 is a personal brand statement (“Curious by nature…”), rather than
 an explicit service heading. The new page title and description identify
 Michelle and her fractional CMO/marketing leadership offering. Changing the

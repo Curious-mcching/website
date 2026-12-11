@@ -178,8 +178,8 @@ prebuild; do not set an empty override.
 coverage. With the local preview running, `npm run test:seo:live` checks actual
 server HTML and discovery endpoints without submitting a form.
 
-Profile metadata now includes Fractional CMO, Executive Marketing Advisor and
-Keynote Speaker roles, expertise, former RBC/HSBC Canada experience and the
+Profile metadata leads with Senior Marketing Leader, alongside Fractional CMO,
+Executive Marketing Advisor and Keynote Speaker roles, expertise, former RBC/HSBC Canada experience and the
 owner-supplied recognition count. Service coverage is attached to the services
 linked from Person, following Schema.org's `areaServed` applicability.
 `llms.txt` describes the biography, fractional scope, advisory retainers and
@@ -191,16 +191,18 @@ not a new homepage section. The site's existing image files and CSS are unchange
 Next.js and its matching lint config are pinned to patched 16.4.6; React and
 Tailwind versions are unchanged.
 
-The homepage now server-renders a career-impact strip, four best-fit business
-scenarios and a semantic comparison table for fractional, advisory and full-time
-marketing leadership. Their published content is shared in `src/lib/seo.ts` so
+The homepage prioritizes Michelle's next full-time senior marketing leadership
+role, with select fractional and advisory engagements presented as a smaller
+supporting offering. It server-renders the career-impact strip, four contribution-
+focused best-fit scenarios and a subtle support panel; the former comparison table is
+removed. Public profile content is shared in `src/lib/seo.ts` so
 the visible evidence and AI summary stay consistent. New styles are scoped to
 these additions; existing colors, typography and image assets are retained.
 
 `profileUpdatedAt` records the real content revision date. Change it when the
 profile meaningfully changes, rather than generating a new date on every build.
 It supplies homepage sitemap `lastModified`, WebPage `dateModified` and the
-visible month/year. Person links to that WebPage through `subjectOf` because
+visible month/year in the footer. Person links to that WebPage through `subjectOf` because
 `dateModified` does not apply directly to Person. Published PDF dates retain
 their own publication timestamps.
 

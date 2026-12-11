@@ -3,10 +3,10 @@ import type { Metadata } from "next";
 // Update this date only when the public profile content meaningfully changes.
 export const profileUpdatedAt = "2026-12-11";
 export const careerImpact = [
-  { value: "20+", label: "Years of marketing leadership", context: "Agency and brand roles, including RBC and HSBC Canada" },
+  { value: "33%", label: "Lower early customer attrition", context: "Contributed through onboarding and engagement journey redesign" },
   { value: "Up to 9.1×", label: "Return on marketing investment", context: "ROMI" },
-  { value: "16.8%", label: "New-client acquisition growth", context: "Customer growth" },
-  { value: "28", label: "People in a multidisciplinary team", context: "Team leadership" },
+  { value: "6.5 months", label: "Acquisition turnaround", context: "Helped close an 11-percentage-point acquisition gap to plan" },
+  { value: "214%", label: "Organic-search lead growth", context: "Year over year" },
   { value: "19+", label: "Industry awards", context: "Recognition for marketing work" },
 ];
 export const bestFitScenarios = [

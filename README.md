@@ -208,13 +208,14 @@ smaller advisory panel retains its separate advisory-prefilled contact route.
 The approved header/hero design keeps the existing copy and artwork,
 but uses a wider headline, a two-column introduction/availability area on desktop,
 and natural stacking on phones. Navigation labels are Leadership, Impact and
-Perspectives, with a separate contact action. The MC/name treatment uses HTML
-text and existing system/site fonts; no logo-image or font dependency is added.
+Perspectives, with a separate contact action. The compact MC/name treatment uses
+a geometric SVG monogram with HTML name/tagline text and the existing site font;
+no logo-image or font dependency is added.
 
 `profileUpdatedAt` records the real content revision date. Change it when the
 profile meaningfully changes, rather than generating a new date on every build.
-It supplies homepage sitemap `lastModified`, WebPage `dateModified` and the
-visible month/year in the footer. Person links to that WebPage through `subjectOf` because
+It supplies homepage sitemap `lastModified` and WebPage `dateModified`.
+Person links to that WebPage through `subjectOf` because
 `dateModified` does not apply directly to Person. Published PDF dates retain
 their own publication timestamps.
 

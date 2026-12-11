@@ -9,9 +9,19 @@ export function CareerImpact() {
         <div><p className="eyebrow section-label">STRATEGY INTO RESULTS</p><h2 id="career-impact-title">Leadership with <em>real-world impact.</em></h2></div>
         <p>Selected outcomes and experience across my marketing career.</p>
       </div>
-      <dl className="career-impact-metrics">
-        {careerImpact.map((metric) => <div key={metric.label}><dt><span className="career-impact-value">{metric.value}</span><span className="career-impact-label">{metric.label}</span></dt><dd>{metric.context}</dd></div>)}
-      </dl>
+      <div className="career-impact-panel">
+        <dl className="career-impact-metrics career-impact-featured">
+          {careerImpact.slice(1, 3).map((metric) => (
+            <div key={metric.label}>
+              <dt><span className="career-impact-value">{metric.value.startsWith("Up to ") ? <><span className="career-impact-qualifier">Up to </span>{metric.value.slice(6)}</> : metric.value.endsWith(" months") ? <>{metric.value.slice(0, -7)}<span className="career-impact-qualifier career-impact-unit"> months</span></> : metric.value}</span><span className="career-impact-label">{metric.label}</span></dt>
+              <dd>{metric.context}</dd>
+            </div>
+          ))}
+        </dl>
+        <dl className="career-impact-metrics career-impact-supporting">
+          {[careerImpact[0], ...careerImpact.slice(3)].map((metric) => <div key={metric.label}><dt><span className="career-impact-value">{metric.value}</span><span className="career-impact-label">{metric.label}</span></dt><dd>{metric.context}</dd></div>)}
+        </dl>
+      </div>
     </section>
   );
 }

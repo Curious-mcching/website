@@ -35,8 +35,8 @@ export default function Home() {
           </header>
           <div className="hero-body">
             <div className="hero-description">
-              <p>I help organizations identify what’s holding back growth, decide where to focus, and bring teams together to make it happen—combining clear strategy, breakthrough creativity and commercial discipline.</p>
-              <p>I’m a challenger at heart. I ask the hard questions, especially when the playbook that got you here has stopped working.</p>
+              <p>I build stronger brands, unlock growth and lead teams through change.</p>
+              <p>Across 20+ years in agency and senior marketing leadership at RBC and HSBC Canada, I’ve paired challenger thinking with commercial discipline to turn ambition into measurable results. I ask the hard questions, back promising ideas and bring people together—especially when familiar playbooks stop working.</p>
             <div className="hero-actions">
               <a className="button button-dark" href="#experience">See leadership in action <Arrow /></a>
             </div>

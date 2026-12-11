@@ -18,7 +18,7 @@ const body = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<s
 assert.equal((body.match(/<h1\b/gi) || []).length, 1, "Homepage must have exactly one h1.");
 const levels = [...body.matchAll(/<h([1-6])\b/gi)].map((match) => Number(match[1]));
 assert.ok(levels.every((level, index) => index === 0 || level <= levels[index - 1] + 1), "Homepage headings must not skip levels.");
-assert.ok(body.includes("I help organizations identify"), "Core introduction must be in server HTML.");
+assert.ok(body.includes("I build stronger brands, unlock growth and lead teams through change."), "Core introduction must be in server HTML.");
 assert.ok(body.includes("Exploring my next full-time senior marketing leadership role."));
 assert.ok(body.includes("Also open to select fractional CMO and advisory engagements."));
 assert.ok(body.includes("Growth doesn’t stop at acquisition."), "Expanded story copy must be in server HTML.");
@@ -32,8 +32,9 @@ assert.equal(leadershipCapabilities.includes("conversation=speaking"), false);
 assert.ok(leadershipCapabilities.includes("Team &amp; organizational leadership"));
 assert.equal((leadershipCapabilities.match(/href="#experience"/g) || []).length, 4, "Capability cards should lead to evidence, not enquiry categories.");
 const readableBody = body.replace(/&amp;/g, "&");
+const readableText = readableBody.replace(/<[^>]*>/g, "");
 for (const metric of careerImpact) {
-  assert.ok(readableBody.includes(metric.value), "Career evidence must be server-rendered.");
+  assert.ok(readableText.includes(metric.value), "Career evidence must be server-rendered.");
   assert.ok(readableBody.includes(metric.label));
 }
 for (const scenario of bestFitScenarios) {
@@ -44,7 +45,8 @@ assert.equal(body.includes('class="leadership-comparison"'), false, "The compari
 assert.ok(body.includes("Where I can make"));
 assert.ok(body.includes("Also available for select engagements."));
 const footer = body.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
-assert.ok(footer?.includes(`<time dateTime="${profileUpdatedAt}">December 2026</time>`) || footer?.includes(`<time datetime="${profileUpdatedAt}">December 2026</time>`), "The visible profile date must be in the footer.");
+assert.ok(footer, "The page must retain its footer.");
+assert.equal(/Updated|Toronto|Always curious/i.test(footer), false, "The footer must omit the update date, location and tagline.");
 const supportSection = body.match(/<section\b[^>]*id="leadership-models"[\s\S]*?<\/section>/)?.[0];
 assert.ok(supportSection?.includes("Let’s connect"));
 assert.equal(supportSection?.includes("profile-freshness"), false, "The secondary offering must not contain the date.");
@@ -123,8 +125,8 @@ for (const agent of ["OAI-SearchBot", "PerplexityBot", "GPTBot", "Google-Extende
   const response = await fetch(base, { headers: { "User-Agent": agent } });
   assert.equal(response.status, 200, `${agent} must receive the homepage.`);
   const crawlerHtml = await response.text();
-  assert.ok(crawlerHtml.includes("I help organizations identify"));
-  assert.ok(crawlerHtml.includes("New-client acquisition growth"));
+  assert.ok(crawlerHtml.includes("I build stronger brands, unlock growth and lead teams through change."));
+  assert.ok(careerImpact.every((metric) => crawlerHtml.includes(metric.label)), "All current career outcomes must be available to crawlers.");
   assert.ok(crawlerHtml.includes("Exploring my next full-time senior marketing leadership role."));
   assert.equal(crawlerHtml.includes('class="leadership-comparison"'), false);
   assert.ok(crawlerHtml.includes('type="application/ld+json"'));

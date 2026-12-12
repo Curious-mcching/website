@@ -18,7 +18,8 @@ const body = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<s
 assert.equal((body.match(/<h1\b/gi) || []).length, 1, "Homepage must have exactly one h1.");
 const levels = [...body.matchAll(/<h([1-6])\b/gi)].map((match) => Number(match[1]));
 assert.ok(levels.every((level, index) => index === 0 || level <= levels[index - 1] + 1), "Homepage headings must not skip levels.");
-assert.ok(body.includes("I build stronger brands, unlock growth and lead teams through change."), "Core introduction must be in server HTML.");
+assert.ok(body.replace(/<[^>]*>/g, "").includes("I build stronger brands, unlock growth and lead teams through change."), "Core introduction must be in server HTML.");
+assert.ok(body.includes('data-portrait="casual"') && body.includes("michelle-hero-casual-cutout.png"), "Homepage must use the approved casual portrait.");
 assert.ok(body.includes("Exploring my next full-time senior marketing leadership role."));
 assert.ok(body.includes("Also open to select fractional CMO and advisory engagements."));
 assert.ok(body.includes("Growth doesn’t stop at acquisition."), "Expanded story copy must be in server HTML.");
@@ -101,7 +102,7 @@ assert.equal(profile.subjectOf["@id"], webPage["@id"]);
 for (const match of body.matchAll(/<img\b[^>]*>/gi)) {
   assert.ok(/\balt="[^"]*"/.test(match[0]), "Every image needs an alt attribute.");
   assert.ok(/data-nimg="fill"/.test(match[0]) || (/\bwidth="/.test(match[0]) && /\bheight="/.test(match[0])), "Images need dimensions or responsive framework fill.");
-  if (!match[0].includes("layered-possibilities-hero")) assert.ok(/loading="lazy"/.test(match[0]), "Below-the-fold images should be lazy-loaded.");
+  if (!match[0].includes("layered-possibilities-hero") && !/class="hero-portrait"/.test(match[0])) assert.ok(/loading="lazy"/.test(match[0]), "Below-the-fold images should be lazy-loaded.");
 }
 assert.ok(/<header\b[^>]*class="hero-copy"/.test(body));
 assert.ok(/<header\b[^>]*class="section-heading leadership-intro"/.test(body));
@@ -125,7 +126,7 @@ for (const agent of ["OAI-SearchBot", "PerplexityBot", "GPTBot", "Google-Extende
   const response = await fetch(base, { headers: { "User-Agent": agent } });
   assert.equal(response.status, 200, `${agent} must receive the homepage.`);
   const crawlerHtml = await response.text();
-  assert.ok(crawlerHtml.includes("I build stronger brands, unlock growth and lead teams through change."));
+  assert.ok(crawlerHtml.replace(/<[^>]*>/g, "").includes("I build stronger brands, unlock growth and lead teams through change."));
   assert.ok(careerImpact.every((metric) => crawlerHtml.includes(metric.label)), "All current career outcomes must be available to crawlers.");
   assert.ok(crawlerHtml.includes("Exploring my next full-time senior marketing leadership role."));
   assert.equal(crawlerHtml.includes('class="leadership-comparison"'), false);
@@ -134,11 +135,23 @@ for (const agent of ["OAI-SearchBot", "PerplexityBot", "GPTBot", "Google-Extende
 
 if (process.argv.includes("--production")) {
   assert.equal((await fetch(new URL("/studio", base))).status, 404, "The publishing studio must stay unavailable in production.");
+  for (const portrait of ["professional", "casual"]) assert.equal((await fetch(new URL(`/hero-preview/${portrait}`, base))).status, 404, "Design previews must stay unavailable in production.");
 } else {
   const { html: studio } = await read("/studio");
   assert.ok(studio.includes("<title>Publishing Studio | Michelle Ching</title>"));
   assert.ok(studio.includes('name="robots" content="noindex, follow"'));
   assert.equal((studio.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").match(/<h1\b/gi) || []).length, 1);
+  for (const portrait of ["professional", "casual"]) {
+    const { html: preview } = await read(`/hero-preview/${portrait}`);
+    const previewBody = preview.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+    assert.ok(preview.includes('name="robots" content="noindex, follow"'), "Design previews must be noindex.");
+    assert.equal((previewBody.match(/<h1\b/gi) || []).length, 1);
+    assert.ok(previewBody.includes(`data-portrait="${portrait}"`));
+    assert.ok(previewBody.includes(`michelle-hero-${portrait}-cutout.png`));
+    assert.ok(previewBody.includes('href="/#experience"'), "Preview evidence actions must reach the real homepage.");
+    assert.ok(previewBody.includes('href="/?conversation=executive#connect"'));
+    assert.ok(previewBody.includes('href="/hero-preview/professional"') && previewBody.includes('href="/hero-preview/casual"'));
+  }
 }
 console.log("PASS: full-time leadership positioning, secondary offerings, SSR evidence, crawler access, metadata, freshness and discovery files.");
 if (!origin) console.log("DOMAIN PENDING: canonical URLs, og:url, the absolute robots Sitemap directive and nonempty sitemap require SITE_URL.");

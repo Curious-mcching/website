@@ -7,6 +7,7 @@ import { contactLinkedIn } from "@/lib/contact";
 import { ChallengerFilms } from "@/components/challenger-films";
 import { challengerFilms, enterpriseFilms } from "@/lib/challenger-films";
 import { HomeHeader } from "@/components/home-header";
+import { HomeHero } from "@/components/home-hero";
 import { LogoCarousel } from "@/components/logo-carousel";
 import { LeadershipLearning } from "@/components/leadership-learning";
 import { CareerImpact, LeadershipOptions } from "@/components/leadership-options";
@@ -27,28 +28,7 @@ export default function Home() {
       <HomeHeader><SiteHeader anchorId={null} /></HomeHeader>
       <main id="main" tabIndex={-1} className="editorial-home">
         <PageMotion />
-        <section id="top" tabIndex={-1} className="hero" aria-labelledby="hero-title">
-          <div className="hero-inner wrap">
-          <header className="hero-copy">
-            <p className="hero-positioning"><strong>Senior marketing leadership</strong><span>for growth and transformation.</span></p>
-            <h1 id="hero-title">Curious by nature.<br /><em>A challenger <span className="hero-heading-phrase">at heart.</span></em></h1>
-          </header>
-          <div className="hero-body">
-            <div className="hero-description">
-              <p>I build stronger brands, unlock growth and lead teams through change.</p>
-              <p>Across 20+ years in agency and senior marketing leadership at RBC and HSBC Canada, I’ve paired challenger thinking with commercial discipline to turn ambition into measurable results. I ask the hard questions, back promising ideas and bring people together—especially when familiar playbooks stop working.</p>
-            <div className="hero-actions">
-              <a className="button button-dark" href="#experience">See leadership in action <Arrow /></a>
-            </div>
-            </div>
-            <div className="hero-availability"><p className="small-label">MY NEXT CHAPTER</p><p><strong>Exploring my next full-time senior marketing leadership role.</strong><span>Also open to select fractional CMO and advisory engagements.</span></p></div>
-          </div>
-          <div className="hero-bottom"><span>Michelle Ching <span className="hero-signoff-dot" aria-hidden="true">·</span> Always curious</span><a href="#throughline">Discover the throughline <Arrow /></a></div>
-          </div>
-          <div className="hero-art" aria-hidden="true">
-            <Image src="/images/layered-possibilities-hero.png" alt="Overlapping translucent shapes in lavender and green on a deep purple background" fill sizes="100vw" preload />
-          </div>
-        </section>
+        <HomeHero portrait="casual" />
 
         <CareerImpact />
 
